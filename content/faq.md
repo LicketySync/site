@@ -16,10 +16,11 @@ company cloud. More in [How it works](@/how-it-works.md).
 ### Can I download it yet?
 
 Not yet. The design is written down and tested on many simulated devices, and
-syncing between computers on one network is being built. There won't be test
-versions (betas) before version 1.0, and we won't promise dates.
-[What's ready and what's next](@/whats-next.md) shows the order things arrive
-in.
+syncing between computers on one network is being built. Early test
+versions may come out before version 1.0, for folders you have backed up. We
+won't promise dates.
+[What's ready and what's next](@/whats-next.md) shows the order we have
+in mind.
 
 ### Is there a cloud, or a server?
 

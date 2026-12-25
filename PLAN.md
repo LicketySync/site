@@ -310,8 +310,9 @@ numbers:
   files on disk;
 - phase 6: the browser version, at licketysync.app, which needs only phase 2;
 - phase 7: public relays, Tor and the systems' own placeholders for files not
-  kept on a device; then a manual testing pass before 1.0, with no betas
-  before it.
+  kept on a device; then a manual testing pass before 1.0.
+  Early 0.x test versions may come out sooner: fewer features, but working,
+  reviewed and tested first, and for folders that are backed up.
 
 ## Illustrations
 

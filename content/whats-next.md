@@ -1,13 +1,16 @@
 +++
 title = "What’s ready and what’s next"
-description = "Where LicketySync stands today and what comes in what order, in plain words. No dates, no betas."
+description = "Where LicketySync stands today and what comes in what order, in plain words. No promised dates."
 +++
 
 There's nothing to download yet, so no need to hold your breath. LicketySync
 is being built in steps, and each step ends with a check it has to pass before
 it counts as done. We build and test on Linux and in the Chrome browser first.
-We won't promise dates, and there won't be test versions (betas) before
-version 1.0.
+The order may change, and we won't promise dates.
+
+Early test versions, numbered 0.x, may come out before version 1.0. They'll do
+less, but what they do will work, and we'll have reviewed and tested it first.
+They'll be for trying out, on folders you have backed up.
 
 {{ <illustration src="whats-next-path.svg" alt="A winding dotted path with flags along it. The first flag is ticked; Zippy, LicketySync’s smiling folder, walks towards the second; more flags lead on to a burst of sparkles at the end." width={560} height={220} /> }}
 
