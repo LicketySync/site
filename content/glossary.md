@@ -165,11 +165,6 @@ A command that will look for problems on your device, such as a folder too big
 to watch, before they get in the way. See
 [When something goes wrong](@/when-something-goes-wrong.md).
 
-### Linked devices
-
-Your own devices, joined so that a new one gets the keys of the folders you
-pick when you scan a code it shows. Coming later.
-
 ### Local network
 
 The network your devices share at home or at work, such as your Wi-Fi.

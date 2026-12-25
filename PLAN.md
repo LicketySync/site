@@ -154,8 +154,8 @@ A change to the site is published only after the owner has seen it.
   that detects its problem, so none is written before then.
 - **Features.** What it does, and what is on the way, grouped plainly:
   syncing, sharing, the three keys, storage devices, conflict copies, the
-  archive, apps for computers and phones, the browser version, linked
-  devices, choosing what to keep on a device. Say clearly which exist and
+  archive, apps for computers and phones, the browser version,
+  choosing what to keep on a device. Say clearly which exist and
   which are coming; today none ships.
 - **What's ready and what's next.** The roadmap in plain words: what exists
   today, then each step with what it brings and the check it ends with,
@@ -305,7 +305,7 @@ numbers:
   in real use;
 - phases 3 and 4: the apps for computers and phones, with keys shown as QR
   codes in the apps from phase 3;
-- phase 5: linked devices, choosing what to keep on a device, more ways to
+- phase 5: choosing what to keep on a device, more ways to
   keep old versions, a weekly schedule, proxies and a background check of the
   files on disk;
 - phase 6: the browser version, at licketysync.app, which needs only phase 2;

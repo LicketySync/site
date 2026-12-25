@@ -61,9 +61,9 @@ every packet shows LicketySync contacted nothing it shouldn't.
 
 ## After that: the rest of the toolbox
 
-[Linked devices](@/features.md#devices), choosing what each device keeps,
-more ways to keep old versions, a weekly schedule for when to sync, proxies
-and a background check that the files on disk are still sound.
+[Choosing what each device keeps](@/features.md#devices), more ways to keep old
+versions, a weekly schedule for when to sync, proxies and a background check
+that the files on disk are still sound.
 
 ## The browser version
 

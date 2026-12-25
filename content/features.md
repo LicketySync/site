@@ -158,7 +158,7 @@ the folder will pause and ask you before telling your other devices.
 
 ## Devices
 
-<div class="cards cards-3">
+<div class="cards">
 <div class="card">
 
 {{ <illustration src="features-storage-device.svg" alt="" width={120} height={90} /> }}
@@ -172,16 +172,6 @@ of the folder's files, or got files of their choosing into it, can in time test
 whether other files they have are in it.
 
 <p class="status">Coming next</p>
-
-</div>
-<div class="card">
-
-### Linked devices
-
-You'll add a device of your own by scanning a code it shows, and your other
-device will send it the keys of the folders you pick.
-
-<p class="status">Coming later</p>
 
 </div>
 <div class="card">
