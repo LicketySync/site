@@ -77,13 +77,41 @@ The archive limits what's lost, but it can't stop someone with the write key
 from deleting on purpose. [Risks](@/risks.md#someone-with-the-write-key-can-delete-everything)
 says more.
 
-## The deletion brake
+### If you turn the archive off
 
-If a lot of files vanish from your own disk at once, say a drive comes
-unplugged, the folder pauses and sends no deletions to your other devices
-until you say you meant it. The same happens when the folder itself goes
-missing. Deletions that arrive from other devices aren't braked: the archive
-is what keeps those.
+Set the days to 0 and that device keeps nothing more: what other devices
+change or delete is gone from it at once. **If every other device has its
+archive off, an accidental mass deletion can't be undone**, and nothing asks
+you first. So keep it on, above all when your devices are servers nobody sits
+at.
+
+## When a lot of files go at once
+
+You deleted the wrong folder. Or a program went wild and scrambled every
+photo. LicketySync won't stop to ask, and it passes the changes on like any
+others. But when more than a fifth of a folder's files, or more than 1 000, go
+or change within an hour, or the folder ends up empty, it will do three things:
+
+- **Keep the old files** for at least 30 days, on every other device that had
+  them and has its archive on. A full disk doesn't end that. Storage devices,
+  which can't read the files, do the same.
+- **Tell you**, once, on each device.
+- **Put them back** in one go when you say so, from any device with the write
+  key, as soon as a device that kept them is connected. Files changed since
+  then are left alone, unless you ask for those too.
+
+If it wasn't you, stop the program that did it, or disconnect that device,
+before you put anything back, or it will just do it again.
+
+Three things get past this:
+
+- A file that no other device had yet can't be brought back from one.
+- A program that works slowly, under those limits, sets off no notice. Its old
+  files wait in the archives for the usual time.
+- In a folder of fewer than 10 files, only losing all of them counts.
+
+An unplugged drive isn't a deletion, unless it's one disk of a pool. When the
+whole folder goes missing, LicketySync pauses it and deletes nothing.
 
 ## When a deleted file comes back
 
@@ -102,7 +130,7 @@ details.
 - Use a set of files that must change together, such as a git repository or
   a database, on one device at a time
   ([why](@/risks.md#files-that-belong-together-sync-one-by-one)).
-- Keep the archive on.
+- Keep the archive on, on every device.
 
 {% <note> %}
 **For the curious.** The protocol's

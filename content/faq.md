@@ -96,7 +96,9 @@ nothing is lost, and you delete the copy once you've sorted it out. See
 Usually, yes. When a deletion reaches your other devices, each one moves its
 copy into its [archive](@/conflicts-and-the-archive.md#the-archive-keeps-what-was-replaced),
 where it waits 30 days unless you change it. So a file you delete on your
-laptop can still be found on your other devices.
+laptop can still be found on your other devices. If they all have
+[their archive off](@/conflicts-and-the-archive.md#if-you-turn-the-archive-off),
+it's gone for good.
 
 ### Can I keep some files from syncing?
 

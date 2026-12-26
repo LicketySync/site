@@ -145,10 +145,11 @@ Other ways to keep old versions come later.
 </div>
 <div class="card">
 
-### The deletion brake
+### Undo for a mass deletion
 
-If lots of files vanish from your disk at once, say from an unplugged drive,
-the folder will pause and ask you before telling your other devices.
+If lots of files are deleted or changed at once, your other devices keep the old
+ones for at least 30 days, unless their archive is off. You're told, and can put
+back what they kept in one go.
 
 <p class="status">Being built now</p>
 

@@ -8,7 +8,7 @@ to the good stuff.
 
 [A](@/glossary.md#address) ·
 [C](@/glossary.md#conflict-copy) ·
-[D](@/glossary.md#deletion-brake) ·
+[D](@/glossary.md#device) ·
 [E](@/glossary.md#encryption) ·
 [F](@/glossary.md#folder) ·
 [H](@/glossary.md#hidden-folder) ·
@@ -44,13 +44,6 @@ has its own. See
 The second version kept when two changes to one file collide. It sits beside
 the file as an ordinary file until you delete it. Nothing is merged and nothing
 is lost.
-
-### Deletion brake
-
-A pause for when lots of files vanish from a device's own disk at once, say
-from an unplugged drive: the folder stops and tells no other device until you
-confirm. Deletions that arrive from other devices aren't braked; the archive
-keeps those.
 
 ### Device
 

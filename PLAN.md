@@ -25,7 +25,7 @@ the contents on Home. A new page goes into that list in its place.
 | 3 | Sharing | `sharing.md` | Files and their names private by default; sharing with people; the three kinds of key; sharing more widely, when both sides use public trackers; removing someone means making new keys. | Anyone sharing a folder |
 | 4 | How devices find each other | `finding-each-other.md` | The local network, public trackers and hole punching, explained simply, with what each one shows and to whom. | Anyone whose devices are not on one network, or who wonders what "hole punching" means |
 | 5 | Choosing what syncs | `choosing-what-syncs.md` | Ignore files and their rules, what never syncs, what travels with a file, and choosing what each device keeps. | Anyone with files they'd rather not sync |
-| 6 | Conflicts and the archive | `conflicts-and-the-archive.md` | Conflict copies and which version is the file, an edit beating a delete, the archive, the deletion brake and deleted files coming back. | Anyone sharing a folder others change too |
+| 6 | Conflicts and the archive | `conflicts-and-the-archive.md` | Conflict copies and which version is the file, an edit beating a delete, the archive and what happens without it, putting a mass deletion back and deleted files coming back. | Anyone sharing a folder others change too |
 | 7 | When something goes wrong | `when-something-goes-wrong.md` | How problems on the device will be handled: notices, retries, the troubleshooting pages and `licketysync doctor`, with the inotify watch limit first. | Anyone whose device gets in the way |
 | 8 | Features | `features.md` | What it does, and what is coming, in plain words. | People comparing it with other tools |
 | 9 | What's ready and what's next | `whats-next.md` | What exists today and the steps ahead, in order, in plain words, with no dates. | Anyone wondering when they can use it |
@@ -121,7 +121,8 @@ A change to the site is published once it is reviewed.
   (the later modified time is the file, identical versions make no copy, how
   a copy becomes an ordinary file); an edit beats a delete, with the rename
   exception; the archive (30 days unless changed, each device its own, in the
-  hidden folder, not a backup); the deletion brake; deleted files coming back
+  hidden folder, not a backup; with it off on every other device, a mass
+  deletion can't be undone); putting a mass deletion back; deleted files coming back
   after forgetting; how to have fewer surprises. All of it is being built now.
 - **When something goes wrong.** The plan's "When the device gets in the
   way" in plain words: keep syncing, one plain notice per problem, retries,
@@ -166,10 +167,10 @@ A change to the site is published once it is reviewed.
   cloud?", "Can I take back a key?", "What happens if two of us edit the same
   file?", "Does my company's network block it?"), each answered in two or
   three sentences with a link.
-- **Glossary.** One or two sentences per word: archive, conflict copy, deletion
-  brake, device, folder, hidden folder, hole punching, ignore file, key (write,
-  read, sealed), `licketysync doctor`, local network, notice, peer to peer,
-  public trackers (the DHT), relay, storage device, sync.
+- **Glossary.** One or two sentences per word: archive, conflict copy, device,
+  folder, hidden folder, hole punching, ignore file, key (write, read, sealed),
+  `licketysync doctor`, local network, notice, peer to peer, public trackers
+  (the DHT), relay, storage device, sync.
 
 ### Later, once there is something to download
 
@@ -267,8 +268,8 @@ numbers:
 - now (phase 1): syncing between computers on one local network, from the
   command line, which can export keys as key strings, links and files;
   scanning and watching the disk; conflict copies, ignore files, the archive
-  (keeping replaced and deleted files 30 days) and the deletion brake on a
-  real disk; where each file stands; the guided setup; device problems
+  (keeping replaced and deleted files 30 days) and putting a mass deletion
+  back, on a real disk; where each file stands; the guided setup; device problems
   handled with notices, retries and `licketysync doctor`; the design and its
   specifications are written, and a simulator tests the sync engine on many
   simulated devices; nothing to download;

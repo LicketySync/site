@@ -117,7 +117,9 @@ On each device:
   Linux and macOS only its user can open it.
 - **The archive**: files that changes from other devices replaced or deleted,
   kept 30 days unless that device's person changes it (TM-35), up to a size
-  cap.
+  cap that never cuts short what a mass deletion took. With 0 days,
+  nothing more is kept, but for what no other device may have, such as an edit
+  this device had not seen yet.
   Copies archived because their versions became unreadable stay past that,
   even with the archive off, until a version the device reads covers them.
   Unlinking a folder keeps its files and its archive as ordinary files
@@ -136,6 +138,7 @@ On each device:
 - **Encrypted pieces of files** (chunks) that the device holds and serves to
   other devices of the folder. A storage device, which holds only the sealed
   key, keeps the folder as these pieces and its records, and can open neither.
+  It keeps the pieces of deleted and replaced files for its archive's days too.
 - **The key store**: the device's seed and one key per folder, at that device's
   level; nothing derived from them is stored. It is a file encrypted with
   XChaCha20-Poly1305 under a key held in the platform keystore (Keychain,
@@ -463,9 +466,12 @@ The threat model states these as accepted, or as work still to do;
 - **Keys**: no revocation; a person left behind keeps what they had (TM-42,
   §3.2, §3.5). A lost device gives up, past its key store, every key it held
   (§3.4).
-- **A write key holder** can delete everything past the brake, which the
-  archive limits (TM-35), flood the folder, lock it at the counter ceiling and
-  forget every deletion at once (§3.6).
+- **A write key holder** can delete everything: nothing holds a mass deletion
+  back. Devices with the archive on keep what it took for at least 30 days;
+  where every other device has it off, it can't be undone. Up to a fifth of the
+  files or 1 000 an hour, whichever is less, goes without a notice and is kept
+  only for the archive's days (TM-35). It can also flood the folder, lock it at
+  the counter ceiling and forget every deletion at once (§3.6).
 - **Clocks and forgetting**: [Clocks in detail](#clocks-in-detail),
   [Forgetting deletions in detail](#forgetting-deletions-in-detail) (TM-40,
   TM-43).

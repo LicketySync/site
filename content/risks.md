@@ -13,7 +13,8 @@ what to do. There's nothing to download yet, so this is about the design.
 
 - Give each key only to people and devices you'd trust with that folder for
   good, and hand it over in person or over a channel you already trust.
-- Keep the archive on.
+- Keep the archive on, on every device. If no other device has it on, an
+  accidental mass deletion can't be undone.
 - Let every device set its clock from the network.
 - Keep every device on the same release.
 - When a device or a backup comes back after more than a year away, check
@@ -73,7 +74,8 @@ and give your devices names you don't mind others seeing.
   change in any device’s name, so nothing shows who made a change.
 - A file you change or delete stays in the archive of every other device that
   had it, for as long as its person chooses, and on a device that unlinks the
-  folder, as ordinary files.
+  folder, as ordinary files. After a mass deletion that's at least 30 days,
+  unless the archive is off. Storage devices keep the locked pieces as long.
 
 {% </more> %}
 
@@ -97,14 +99,15 @@ you're content to let see
 
 ### Someone with the write key can delete everything
 
-Deletions from other devices skip the deletion brake, the pause that asks
-first when many files vanish at once from your disk. So one write key holder,
-or a stolen write key, can delete the whole folder everywhere. The archive
-keeps what other devices' changes replace or delete, 30 days unless you change
-it.
+Nothing holds a deletion back, however big. So one write key holder, a stolen
+write key, or a program gone wild on one of your devices can delete the whole
+folder everywhere. The archive keeps what other devices' changes replace or
+delete, 30 days unless you change it, and
+[you can put it all back at once](@/conflicts-and-the-archive.md#when-a-lot-of-files-go-at-once).
+If every other device has its archive off, it's gone for good.
 
-{{ <lead_in text="How much it matters:" /> }} serious, but the archive has the
-files. {{ <lead_in text="What to do:" /> }} keep the archive on, and give the
+{{ <lead_in text="How much it matters:" /> }} serious, but an archive that's on
+has the files. {{ <lead_in text="What to do:" /> }} keep the archive on, and give the
 write key only to people you'd trust with every file.
 
 {% <more summary="What else a write key holder can do"> %}

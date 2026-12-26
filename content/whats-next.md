@@ -35,7 +35,7 @@ From the command line, between computers on the same home or office network:
   links and files, and the write key as 24 words;
 - [finding devices on your local network](@/finding-each-other.md#on-your-local-network);
 - noticing changes on the disk as they happen;
-- [conflict copies, the archive and the deletion brake](@/conflicts-and-the-archive.md);
+- [conflict copies, the archive and undoing a mass deletion](@/conflicts-and-the-archive.md);
 - [ignore files](@/choosing-what-syncs.md#the-ignore-file);
 - where each file stands: in sync, on its way or stuck, and why;
 - [the setup](@/setting-up.md#how-setup-will-ask) that asks once before

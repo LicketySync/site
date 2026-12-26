@@ -64,9 +64,9 @@ nothing is thrown away.
 
 When a change from another device replaces or deletes a file on yours, the
 old version goes to the folder's **archive** on your device, 30 days unless
-you change that. And if a lot of files vanish from your own disk at once, say
-a drive comes unplugged, a **deletion brake** pauses the folder until you say
-you meant it. [Conflicts and the archive](@/conflicts-and-the-archive.md)
+you change that. If a lot of files go at once, LicketySync tells you, and
+you can put back what your other devices kept. A device with its archive off
+keeps nothing. [Conflicts and the archive](@/conflicts-and-the-archive.md)
 has the whole story.
 
 {% <more summary="What each device keeps"> %}
