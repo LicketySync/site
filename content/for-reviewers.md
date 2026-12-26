@@ -158,8 +158,10 @@ anywhere records which person holds a key or made a change.
 The programs send no telemetry, analytics, crash reports or update checks
 (TM-29, TM-31). The apps will get updates only through package managers and app
 stores, with their signatures checked before anything is unpacked, and never to
-a lower version. Releases, when there are some, will be built in CI, signed and
-published with a software bill of materials and build provenance (TM-29).
+a lower version. Releases, when there are some, will be built in CI, built
+again and compared on a computer of our own, signed with keys that are never on
+GitHub, and published with a software bill of materials and build provenance
+(TM-29).
 
 ## The key model
 
