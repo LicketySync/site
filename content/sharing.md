@@ -9,10 +9,10 @@ to do when someone shouldn't have it any more.
 
 ## Private by default
 
-Your files and their names are private by default: only devices that hold
-one of the folder's keys get them, and only the read and write keys open
-them. Some helpers that setup will suggest do see your addresses:
-[Who sees what](@/privacy.md#who-sees-what) says what each one sees.
+Your files and their names are private by default: only devices that hold one
+of the folder's keys get them, and only the read and write keys open them.
+Others can still see some things, such as your address: [Who sees
+what](@/privacy.md#who-sees-what) says who sees what.
 
 - **Only key holders get in.** A device has to prove it holds one of the
   folder's keys before it gets anything of the folder, and the proof never
@@ -21,9 +21,8 @@ them. Some helpers that setup will suggest do see your addresses:
   keys.
 - **Nothing is on until you've answered setup.** Setup will ask once, and
   suggest settings that include public trackers (the DHT, a public directory
-  spread across strangers' computers) and public relays, both of which bring
-  in computers you don't know. Say no, and it will show you the settings to
-  pick from; either way, you'll be able to change any of it later.
+  spread across strangers' computers). Say no, and it will show you the
+  settings to pick from; either way, you'll be able to change any of it later.
 - **Your local network may see a little.** If you take the recommended
   settings, or turn it on yourself, anyone on your local network can see that your
   device runs LicketySync, and anyone who knows a folder can confirm it's
@@ -85,8 +84,8 @@ Never the files or their names. But it can tell:
 - where two edits collided;
 - how many files a deleted folder held;
 - when each change arrives, and from which device;
-- the names, addresses, network IDs and hole-punch coordinators of the devices
-  it syncs with, and which key each one says it holds;
+- the names, addresses and network IDs of the devices it syncs with, and which
+  key each one says it holds;
 - which of the folder's files each device keeps, and what each device reports
   about the folder: how much it holds and has still to fetch, whether it's
   paused and how much free space it has.
@@ -127,9 +126,8 @@ long as the folder exists, and ordinary email and chat keep copies on
 computers you don't control. Treat a key sent that way as leaked; the fix
 for a leak is a new folder, as below.
 
-- **An invite carries only the key**: no name, no expiry and no address
-  unless you choose to add your device's current ones. Invites meant for the
-  browser version will always carry them.
+- **An invite carries only the key**: no name, no expiry and no address unless
+  you choose to add your device's current ones.
 - **The write key also comes as 24 words**, for writing down. They look like
   a cryptocurrency wallet's recovery phrase, and programs that hunt for those
   will take them for one, so keep them as secret, and type them into nothing
@@ -161,21 +159,13 @@ later, and also:
 - which device wrote each version, and when, to the microsecond;
 - the names and IDs of the devices they sync with, and which key each one
   says it holds, which usually shows who has the write key;
-- those devices' addresses, and the hole-punch coordinators they use
-  (helpers that introduce two devices behind home routers);
+- those devices' addresses;
 - which of the folder's files each device keeps;
 - the key itself, to pass on, for good.
 
-If public trackers are on, anyone who has ever had or seen one of the
-folder's keys can also find, every day, the addresses of the devices that
-offer it. And once you share a folder with someone, their devices count as
-devices you share a folder with: if they help with hole punches, your other
-folders may use them too, and with the recommended settings your computers
-will help theirs. When your computer helps their device, that device passes
-your computer's address and network ID on to the other devices of the folders
-you share, never in an invite. So anyone who holds one of those folders' keys,
-people you don't know among them, can learn them and ask your computer for a
-punch.
+If public trackers are on, anyone who has ever had or seen one of the folder's
+keys can also find, every day, the addresses of the devices that offer it, and
+roughly when they're online.
 
 So give your devices names you're happy for strangers to see, and give
 strangers the read key, never the write key: whoever holds the write key can

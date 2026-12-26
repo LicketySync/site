@@ -23,7 +23,7 @@ the contents on Home. A new page goes into that list in its place.
 | 1 | How it works | `how-it-works.md` | Folders, keys and devices that sync with each other: no account, and no server you didn't turn on. | Anyone curious, before trying it |
 | 2 | Setting up | `setting-up.md` | What the guided setup will suggest, and each choice with what it gives you, what it costs, and what it shows to whom. | Someone setting it up (once there is something to set up) |
 | 3 | Sharing | `sharing.md` | Files and their names private by default; sharing with people; the three kinds of key; sharing more widely, when both sides use public trackers; removing someone means making new keys. | Anyone sharing a folder |
-| 4 | How devices find each other | `finding-each-other.md` | The local network, public trackers, relays and hole punching, explained simply, with what each one shows and to whom. | Anyone whose devices are not on one network, or who wonders what "hole punching" means |
+| 4 | How devices find each other | `finding-each-other.md` | The local network, public trackers and hole punching, explained simply, with what each one shows and to whom. | Anyone whose devices are not on one network, or who wonders what "hole punching" means |
 | 5 | Choosing what syncs | `choosing-what-syncs.md` | Ignore files and their rules, what never syncs, what travels with a file, and choosing what each device keeps. | Anyone with files they'd rather not sync |
 | 6 | Conflicts and the archive | `conflicts-and-the-archive.md` | Conflict copies and which version is the file, an edit beating a delete, the archive, the deletion brake and deleted files coming back. | Anyone sharing a folder others change too |
 | 7 | When something goes wrong | `when-something-goes-wrong.md` | How problems on the device will be handled: notices, retries, the troubleshooting pages and `licketysync doctor`, with the inotify watch limit first. | Anyone whose device gets in the way |
@@ -36,101 +36,79 @@ the contents on Home. A new page goes into that list in its place.
 | 14 | Glossary | `glossary.md` | Short definitions of the words the manual uses. | Everyone, looked up rather than read |
 
 Home and all fourteen pages are written, in the voice of the tone guide below.
-A change to the site is published only after the owner has seen it.
+A change to the site is published once it is reviewed.
 
 ### What each page covers
 
 - **How it works.** A folder lives on each device that holds one of its keys.
   Devices connect to each other and swap changes. There is no account, and no
-  server you didn't turn on: devices talk directly where they can, and a relay,
-  once relays are on, passes along encrypted traffic it cannot read. Every
-  connection is encrypted. Changes are signed with the folder's write key, so
-  devices accept changes only from it. When two changes collide, both are kept
-  (a conflict copy). Replaced and deleted files go to an archive.
+  server you didn't turn on: devices talk directly, and one that both can reach
+  passes changes along when they can't. Every connection is encrypted. Changes
+  are signed with the folder's write key, so devices accept changes only from
+  it. When two changes collide, both are kept (a conflict copy). Replaced and
+  deleted files go to an archive.
 - **Setting up.** What the guided setup will suggest, and the settings behind
   it, one per connection choice. Describe the choices, not the screens: the
   specifications set out the settings, not how setup shows them. Every choice
   has a device-wide setting, and a new folder starts from the device-wide
-  settings and may override them. One section per choice a folder can
-  override: finding devices on the local network, direct connections (hole
-  punching among them), whom a folder may use to coordinate a hole punch ("Who
-  may help with a hole punch?"), public trackers (the DHT), using public
-  relays, and Tor; and one on asking the router to open a port. Then the
-  choices that are device-wide only and off before setup: acting as a relay
-  for others and acting as a hole-punch coordinator, both on computers only,
-  never on a phone (a computer that relays also coordinates), and helping run
-  the public trackers (server mode). Coordinating comes in two kinds: for the
-  devices of the person's own shared folders only, and for anyone who reaches
-  the device. For each: what it gives you, what it costs, what it shows and to
-  whom, and what setup will suggest. Setup's defaults are these: nothing is
-  on before setup's answer; setup asks once and
-  suggests the recommended settings, which are finding devices on the local
-  network, asking the router to open a port, public trackers (client mode
-  only), hole punching at the fourth "Who may help with a hole punch?" level
-  (also any device yours knows of, and any public relay you've turned on), on
-  computers coordinating punches for the devices of the person's own shared
-  folders, and using public relays; saying no opens the settings, each at its
+  settings and may override them. One section per choice a folder can override:
+  finding devices on the local network, direct connections, hole punching,
+  public trackers (the DHT); and one on asking the router to open a port. Then
+  the choice that is device-wide only and never suggested: helping run the
+  public trackers (server mode). For each: what it gives you, what it costs,
+  what it shows and to whom, and what setup will suggest. Setup's defaults are
+  these: nothing is on before setup's answer; setup asks once and suggests the
+  recommended settings, which are finding devices on the local network, asking
+  the router to open a port, public trackers (client mode only), direct
+  connections and hole punching; saying no opens the settings, each at its
   default, with nothing on until they are confirmed, and any of these can be
   turned off; a reset button puts every setting back to its default (for a
   folder, the device's setting); a later version that adds a setting, or
   changes a recommended setting so that it allows more, keeps that setting off
-  where it is at its default until the person answers, and one that allows
-  less applies at once; setup
-  never suggests acting as a relay, coordinating for anyone or helping run the
-  public trackers. Say, where hole punching is explained, that at that level
-  every helper used, a stranger's public relay among them, learns that two
-  devices are connecting, when and their addresses, and that a helper never
-  carries file data. Never promise that a punch works: it needs a helper both
-  ends allow, and most home routers let it through, not all. Call them "the
-  recommended settings" on every page. Where coordinating is explained
-  (Setting up, Sharing, How devices find each other, For IT and privacy
-  reviewers), say that a device your computer helps names your computer, by
-  its address and network ID, to the peers of its folders, and in its invites
-  only if the two share no folder, so strangers can learn both and ask it for
-  a punch; that a computer sharing a folder with it, whatever its mode, is
-  named only to the peers of the folders the two have open, never in an
-  invite (anyone who holds one of their keys is such a peer); and that a
-  computer helping only the devices of its own folders always shares one. Say
-  which of these arrive later.
+  where it is at its default until the person answers, and one that allows less
+  applies at once; setup never suggests helping run the public trackers. Say,
+  where hole punching is explained, that the two devices look each other up and
+  dial at the same moment with nobody in between; that anyone who has or ever
+  had a key to the folder can look up a device's address and roughly when it is
+  online, and make it send a few packets to addresses they pick
+  (threat-model.md §5 and TM-25); and that a first meeting can take a quarter
+  of an hour or more. Never promise that a punch works: some routers never let
+  it through. Call them "the recommended settings" on every page. Say which of
+  these arrive later.
 - **Sharing.** Files and their names are private by default: a folder syncs
-  only with devices that hold one of its keys. The three keys, what each
-  holder can do, and who can pass on which key. Sending a key safely (in
-  person by QR code, or over a channel
-  you already trust), and why a key sent by email or chat is as good as
-  public. Sharing more widely: anyone who holds a key can join, so a key can
-  go to people you have never met (a read key for files you mean to give away,
-  say). Say what such a person gets and learns (threat-model.md §5). With a
-  read or write key ("To a key holder"): everything in the folder, now and
-  later; which device wrote each version and when, to the microsecond; and
-  which files each device keeps. With a sealed key, never the contents or
-  names, but what threat-model.md §5 "To a sealed peer" lists in full, among
-  it: how many files there are and roughly how big they are; copies and
-  renames, since identical pieces are visible; where a file's history split
-  and joined again; how many files a deleted folder held; when each version
-  arrives and from which device; which encrypted pieces each device holds;
-  each device's reported status, free disk space included; and, for someone
-  who knows some of the folder's files, a test of whether other files they
-  have are in it. With any key ("To the peers of a
-  device's folders"): the names and IDs of the devices that share it, and,
-  through them, their addresses and the hole-punch coordinators they use; and
-  the key itself, which they can pass on, for good. With public trackers on at
-  both ends, their devices can find the addresses of the devices that offer
-  the folder without being told them. Finding is not connecting: public
-  trackers carry addresses only, never the hole-punch coordinators (keys.md
-  §2.2), so a device behind a home router may stay out of reach of a newcomer
-  who has met none of the folder's devices directly and holds no invite with
-  addresses. What public trackers show is in the truth rule's example below.
+  only with devices that hold one of its keys. The three keys, what each holder
+  can do, and who can pass on which key. Sending a key safely (in person by QR
+  code, or over a channel you already trust), and why a key sent by email or
+  chat is as good as public. Sharing more widely: anyone who holds a key can
+  join, so a key can go to people you have never met (a read key for files you
+  mean to give away, say). Say what such a person gets and learns
+  (threat-model.md §5). With a read or write key ("To a key holder"):
+  everything in the folder, now and later; which device wrote each version and
+  when, to the microsecond; and which files each device keeps. With a sealed
+  key, never the contents or names, but what threat-model.md §5 "To a sealed
+  peer" lists in full, among it: how many files there are and roughly how big
+  they are; copies and renames, since identical pieces are visible; where a
+  file's history split and joined again; how many files a deleted folder held;
+  when each version arrives and from which device; which encrypted pieces each
+  device holds; each device's reported status, free disk space included; and,
+  for someone who knows some of the folder's files, a test of whether other
+  files they have are in it. With any key ("To the peers of a device's
+  folders"): the names and IDs of the devices that share it, and, through them,
+  their addresses; and the key itself, which they can pass on, for good. With
+  public trackers on at both ends, their devices can find the addresses of the
+  devices that offer the folder without being told them. Finding is not
+  connecting: a device behind a home router may stay out of reach (keys.md
+  §2.2). What public trackers show is in the truth rule's example below.
   Removing someone, or a lost device: there is no taking a key back, so the
   people who stay move to a new folder with new keys; the steps, in plain
   words. Say what it does not do (keys.md §7.4): the removed person keeps the
-  old folder, its key and every file they already had, and a device that
-  misses the move keeps syncing with them.
+  old folder, its key and every file they already had, and a device that misses
+  the move keeps syncing with them.
 - **How devices find each other.** On the local network. Through public
   trackers. By an address you type in. Hole punching, explained with a simple
-  picture: two devices behind home routers, a helper that passes a first
-  note, then a direct line. Relays: a go-between that passes sealed envelopes
-  it cannot open. For each, what it shows and to whom, and what is off until
-  you turn it on.
+  picture: two devices behind home routers, a clock both follow, then a direct
+  line. When nothing gets through: a device of the folder that both can reach.
+  For each, what it shows and to whom, and what is off until you turn it on.
 - **Choosing what syncs.** The ignore file, `.syncignore`: where it sits,
   gitignore's rules with a few examples, that it syncs (so a write key holder
   can change what syncs for everyone), the device's own list added to it, and
@@ -152,11 +130,10 @@ A change to the site is published only after the owner has seen it.
   example; the other problems and what LicketySync does about each. Say that
   each Troubleshooting page (`/troubleshooting/<code>`) lands with the change
   that detects its problem, so none is written before then.
-- **Features.** What it does, and what is on the way, grouped plainly:
-  syncing, sharing, the three keys, storage devices, conflict copies, the
-  archive, apps for computers and phones, the browser version,
-  choosing what to keep on a device. Say clearly which exist and
-  which are coming; today none ships.
+- **Features.** What it does, and what is on the way, grouped plainly: syncing,
+  sharing, the three keys, storage devices, conflict copies, the archive, apps
+  for computers and phones, choosing what to keep on a device. Say clearly
+  which exist and which are coming; today none ships.
 - **What's ready and what's next.** The roadmap in plain words: what exists
   today, then each step with what it brings and the check it ends with,
   without phase numbers or dates.
@@ -176,25 +153,23 @@ A change to the site is published only after the owner has seen it.
   stays in the threat model, linked at the end.
 - **For IT and privacy reviewers.** What the program contacts: no host you did
   not turn on. `core/spec/allowed-hosts.txt` lists the fixed hostnames and
-  addresses built into the program, and it is empty today; peers, DHT nodes,
-  relays and hole-punch coordinators are reached at addresses learned while it
-  runs, and only through features that are on. Say that nothing is on before
-  setup's answer, and what setup will suggest, as the Setting up entry above
-  states it. What it stores
-  on each device and where, which settings exist for each connection type and
-  their defaults, the cryptography in brief (`core/spec/suites.md`), what each
-  party can see (`threat-model.md` §5), links to the threat model and
-  specifications, how vulnerabilities are reported, and the licences. This is
-  the one page where the threat model's TM numbers may appear.
+  addresses built into the program, and it is empty today; peers and DHT nodes
+  are reached at addresses learned while it runs, and only through features
+  that are on. Say that nothing is on before setup's answer, and what setup
+  will suggest, as the Setting up entry above states it. What it stores on each
+  device and where, which settings exist for each connection type and their
+  defaults, the cryptography in brief (`core/spec/suites.md`), what each party
+  can see (`threat-model.md` §5), links to the threat model and specifications,
+  how vulnerabilities are reported, and the licences. This is the one page
+  where the threat model's TM numbers may appear.
 - **Questions and answers.** Short questions in a reader's words ("Is there a
   cloud?", "Can I take back a key?", "What happens if two of us edit the same
   file?", "Does my company's network block it?"), each answered in two or
   three sentences with a link.
-- **Glossary.** One or two sentences per word: archive, conflict copy,
-  deletion brake, device, folder, hidden folder, hole punching, hole-punch
-  coordinator, ignore file, key (write, read, sealed), `licketysync doctor`,
-  local network, notice, peer to peer, public trackers (the DHT), relay,
-  storage device, sync.
+- **Glossary.** One or two sentences per word: archive, conflict copy, deletion
+  brake, device, folder, hidden folder, hole punching, ignore file, key (write,
+  read, sealed), `licketysync doctor`, local network, notice, peer to peer,
+  public trackers (the DHT), relay, storage device, sync.
 
 ### Later, once there is something to download
 
@@ -227,14 +202,13 @@ something goes wrong.
   oversell. A reader should never find out from someone else.
 - **The same words everywhere.** Use the words of the glossary, and the words
   the app will use: write key, read key, sealed key, storage device (a device
-  that holds only the sealed key), conflict copy, archive, relay, hole-punch
-  coordinator, public trackers, the recommended settings (what setup will
-  suggest). "Public trackers" is the everyday name for internet discovery
-  through the DHT, a public directory spread across many
-  strangers' computers rather than a server anyone runs. On the pages that
-  explain it (How devices find each other, Setting up, For IT and privacy
-  reviewers, the glossary), say "public trackers (the DHT)" the first time;
-  Home and short mentions elsewhere need not.
+  that holds only the sealed key), conflict copy, archive, relay, public
+  trackers, the recommended settings (what setup will suggest). "Public
+  trackers" is the everyday name for internet discovery through the DHT, a
+  public directory spread across many strangers' computers rather than a server
+  anyone runs. On the pages that explain it (How devices find each other,
+  Setting up, For IT and privacy reviewers, the glossary), say "public trackers
+  (the DHT)" the first time; Home and short mentions elsewhere need not.
 - **British spelling** (licence, colour, recognise, behaviour), as the rest of
   the project writes.
 - **No serial comma**: "red, white and blue", unless the comma prevents a
@@ -274,11 +248,9 @@ something goes wrong.
 - **Defaults and settings are named.** When a claim depends on a setting, say
   which one and where it stands: nothing is on before setup's answer; setup
   asks once and suggests the recommended settings (as in the Setting up entry
-  above), and saying no opens the settings; setup never suggests acting as a
-  relay, coordinating hole punches for anyone or helping run the public
-  trackers; acting as a relay or as a hole-punch coordinator is device-wide
-  only and on computers only; no page promises that punches work. Each folder
-  starts from the device-wide settings and may override them.
+  above), and saying no opens the settings; setup never suggests helping run
+  the public trackers; no page promises that punches work. Each folder starts
+  from the device-wide settings and may override them.
 - **Numbers come from the specifications.** Round them for readers without
   changing what they mean: a deletion is forgotten "a year or more" after it
   arrived (sooner if a device with the write key has a wrong clock), never
@@ -305,14 +277,18 @@ numbers:
   in real use;
 - phases 3 and 4: the apps for computers and phones, with keys shown as QR
   codes in the apps from phase 3;
-- phase 5: choosing what to keep on a device, more ways to
-  keep old versions, a weekly schedule, proxies and a background check of the
-  files on disk;
-- phase 6: the browser version, at licketysync.app, which needs only phase 2;
-- phase 7: public relays, Tor and the systems' own placeholders for files not
-  kept on a device; then a manual testing pass before 1.0.
-  Early 0.x test versions may come out sooner: fewer features, but working,
-  reviewed and tested first, and for folders that are backed up.
+- phase 5: secure web-style connections (WebSocket), more ways to keep old
+  versions, a weekly schedule, proxies and a background check of the files on
+  disk;
+- phase 7: a manual testing pass before 1.0. Early 0.x test versions may come
+  out sooner: fewer features, but working, reviewed and tested first, and for
+  folders that are backed up.
+- the releases don't follow the phases: Linux, Windows, the internet, the tools
+  of phase 5, Android, macOS and iPhone, then sync status in file managers last
+  before 1.0;
+- after 1.0: choosing what to keep on a device, freeing space and the systems'
+  own placeholders (1.1); hole-punch helpers and public relays (1.2); perhaps a
+  version that runs in the browser, which no page promises.
 
 ## Illustrations
 
@@ -351,17 +327,17 @@ What each page needs:
 | --- | --- |
 | Home | Devices in sync, `home-devices.svg` (done); the three keys, `key-write.svg`, `key-read.svg`, `key-sealed.svg` (done) |
 | How it works | A folder on three devices, a key beside each, device to device, with nothing in between by default and a crossed-out cloud in the middle, `how-it-works-folder.svg` (done); a conflict copy kept beside the file, `how-it-works-conflict.svg` (done) |
-| Setting up | A device's settings passed to a folder that changes one, `setting-up-switches.svg` (done); one small icon per question: `setting-up-local-network.svg`, `setting-up-direct.svg`, `setting-up-router-port.svg`, `setting-up-hole-punch.svg`, `setting-up-trackers.svg`, `setting-up-relay.svg`, `setting-up-tor.svg` (done) |
+| Setting up | A device's settings passed to a folder that changes one, `setting-up-switches.svg` (done); one small icon per question: `setting-up-local-network.svg`, `setting-up-direct.svg`, `setting-up-router-port.svg`, `setting-up-hole-punch.svg`, `setting-up-trackers.svg` (done) |
 | Sharing | Handing over a key by QR code in person, `sharing-qr.svg` (done); the three keys (Home's, reused, done); a folder offered widely through public trackers, `sharing-widely.svg` (done); moving to a new folder with new keys, `sharing-new-folder.svg` (done) |
-| How devices find each other | Devices around a home router, `finding-local.svg` (done); public trackers as a directory spread across many computers, `finding-trackers.svg` (done); hole punching: two routers, a helper passing a note, then a direct line, `finding-hole-punch.svg` (done); a relay passing a sealed envelope, `finding-relay.svg` (done) |
+| How devices find each other | Devices around a home router, `finding-local.svg` (done); public trackers as a directory spread across many computers, `finding-trackers.svg` (done); hole punching: two routers, a clock, then a direct line, `finding-hole-punch.svg` (done) |
 | Choosing what syncs | Files passing an ignore list on their way into a folder, one left outside, `choosing-ignore.svg` (done) |
 | Conflicts and the archive | The conflict copy (How it works', reused, done); a replaced file dropping into the archive, `conflicts-archive.svg` (done) |
 | When something goes wrong | A laptop showing one notice, a retry arrow and a page of steps, `problems-notice.svg` (done) |
-| Features | A small icon per feature: `features-conflict-copy.svg`, `features-archive.svg`, `features-storage-device.svg`, `features-apps.svg`, `features-browser.svg` (done) |
+| Features | A small icon per feature: `features-conflict-copy.svg`, `features-archive.svg`, `features-storage-device.svg`, `features-apps.svg` (done) |
 | What's ready and what's next | A winding path of flags, the first ticked, Zippy walking on, sparkles at the end, `whats-next-path.svg` (done) |
-| Privacy | Who sees what: a key holder (open eye), a storage device (half-open eye: it sees the envelope, not the letter), a relay and a network watcher (closed eye on the contents, but they see who talks to whom), `privacy-eyes.svg` (done) |
+| Privacy | Who sees what: a key holder (open eye), a storage device (half-open eye: it sees the envelope, not the letter), the public trackers and a network watcher (closed eye on the contents, but they see who talks to whom), `privacy-eyes.svg` (done) |
 | Risks | One gentle opening picture (an umbrella: it's got your back), `risks-umbrella.svg` (done); an icon per group of risks (later) |
-| For IT and privacy reviewers | What talks to what: devices, the local network, public trackers, relays and coordinators, marked "off until you turn it on" where that is true, `for-reviewers-map.svg` (done) |
+| For IT and privacy reviewers | What talks to what: devices, the local network and public trackers, marked "off until you turn it on" where that is true, `for-reviewers-map.svg` (done) |
 | Questions and answers, Glossary | None needed |
 | Everywhere | The logo, Zippy (inline in the header and footer, done), `favicon.svg` (done), `coming-soon.svg` (done), `lost-folder.svg` on the 404 page (done) |
 
@@ -425,7 +401,7 @@ columns all the same; on a phone a list often reads better:
 
 | Who | Sees |
 | --- | --- |
-| A relay | Both devices’ addresses, not the folder |
+| Your local network | That your device runs LicketySync |
 
 {% </table_box> %}
 ```
@@ -453,9 +429,6 @@ such an anchor by hand. A page with more than two `##` headings gets an
   total amount of data, when changes happen and each version's approximate
   size. Before a release turns on compression, the site states the length
   channel it opens.
-- **The browser version's checks are documented** (TM-28): when the browser
-  version ships, the site explains how to verify the bundle it serves (WEBCAT
-  and Code Verify-style checks, and the native app's manifest check).
 - MPL-2.0 for the site's code; CC BY 4.0 for its prose and its illustrations
   (the SVGs in `static/images/`). The logo and `favicon.svg` are not
   illustrations: they stay under the repository's MPL-2.0, like the

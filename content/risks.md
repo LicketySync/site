@@ -47,7 +47,7 @@ follow [Removing someone](@/sharing.md#removing-someone).
   folder key it held, for good. Any program running as you, malware included,
   can read what you can, keys too. Move every folder a lost device held.
 - A device that misses the move keeps syncing with them, and until your device
-  unlinks the old folder, they can still reach it through hole punches.
+  unlinks the old folder, they can still look up its address and connect to it.
 
 {% </more> %}
 
@@ -66,7 +66,7 @@ and give your devices names you don't mind others seeing.
 {% <more summary="More of what they see"> %}
 
 - Every device in the folder, whatever its key, learns the device IDs and names
-  of the others, and your device’s hole-punch coordinators.
+  of the others.
 - Key holders can test whether a file they guess at is in the folder, and see
   roughly when deletions were forgotten.
 - A change names a device, never a person, and a write key holder can sign a
@@ -164,27 +164,6 @@ the other device. {{ <lead_in text="What to do:" /> }} don't use such a set on
 two devices at once. Close it on one, and open it on another only once that
 device shows the folder up to date with the first.
 
-### The browser version will trust its website
-
-The browser version, when it comes, will load from licketysync.app each time
-you open it. If that site were ever broken into, it could hand out a changed
-version that leaks keys and files, and keys taken that way stay usable for
-good.
-
-{{ <lead_in text="How much it matters:" /> }} serious, for the browser version
-only. {{ <lead_in text="What to do:" /> }} for the folders that matter most,
-use the app on your own computer.
-
-{% <more summary="How you’ll be able to check"> %}
-
-A broken-into site could serve the right version to people it expects to
-check, and the changed one to everyone else; the folders whose keys it took
-would have to move to new ones. Each release will publish a signed list of the
-browser version’s fingerprints, which the desktop app and page-checking
-browser extensions will be able to check.
-
-{% </more> %}
-
 ## Who can see that you use it
 
 Anyone watching the network sees which addresses talk, and if you take the
@@ -201,44 +180,38 @@ Two edits made at once leave a conflict copy, and copies can pile up where many
 devices write one file: [Conflicts and the archive](@/conflicts-and-the-archive.md)
 says how to settle them.
 
-Relays and hole-punch coordinators, the helpers setup will suggest using, see
-both devices' addresses, never your files.
+[Hole punching](@/finding-each-other.md#hole-punching), which setup will
+suggest, makes your device knock at addresses it looked up, so someone with an
+old key can point it at an address of their choosing.
 
-{% <more summary="What helpers see, and what hole punching costs"> %}
+{% <more summary="What hole punching costs"> %}
 
-- A relay sees how much two devices send, and can slow, drop or cut the
-  connection. A coordinator that lies only makes a punch fail.
-- With the recommended settings, a stranger’s public relay can coordinate,
-  and learns that your two devices are connecting and when, and their
-  addresses. And the devices your computer helps pass its address and network
-  ID on to the other devices of the folders you share
-  ([Hole punching](@/finding-each-other.md#hole-punching) has more).
-- A person you left behind can still punch through to your device until the old
-  folder is unlinked on it, or while they share another folder with it.
-- In a few unusual setups a punch can reach a private network; a device yours
-  admitted can make it send a few short bursts of packets to addresses it
-  picks; and someone your device refuses can keep it from being reached
-  through the coordinators they know.
+- Anyone who has ever had or seen one of a folder's keys can look up your
+  device's address and roughly when it's online, and make it send a few short
+  bursts of packets, which show its address, to public addresses they pick.
+- A person you left behind can still do this, and connect, until the old folder
+  is unlinked on your device, or while they share another folder with it.
+- In a few unusual setups a punch can reach a private network.
 
-{{ <lead_in text="What to do:" /> }} say no to relays and hole punching in
-setup if you don’t want them, or set
-[Who may help with a hole punch?](@/setting-up.md#who-may-help-with-a-hole-punch)
-to Nobody for a folder. The numbers are in
-[Hole punching in detail](@/for-reviewers.md#hole-punching-in-detail).
+{{ <lead_in text="What to do:" /> }} turn [hole
+punching](@/setting-up.md#use-hole-punching) off, for your device or for one
+folder, and your device sends no such bursts. To stop being looked up as well,
+turn [public trackers](@/setting-up.md#use-public-trackers) off too; hole
+punching doesn't work without them. The numbers are in [Hole punching in
+detail](@/for-reviewers.md#hole-punching-in-detail).
 
 {% </more> %}
 
 On networks that block ordinary connections, devices can fall back to older
-encryption, which a future quantum computer could open.
+encryption, which a future quantum computer could open, if you turn that way in
+on.
 
 {% <more summary="Older encryption"> %}
 
-Anyone who blocks the other ways between two devices can force them onto a
-web-style connection (WebSocket). A recording of it would show a future
-quantum computer what a storage device sees, never your files or their names.
-A connection through a relay or a hole-punch coordinator with the browser
-version at one end has the same weakness, and could show the folder’s ID. A
-fix for the web-style connection is planned.
+If one of your devices accepts web-style connections (WebSocket, off unless you
+turn it on), anyone who blocks the other ways can force others onto one. A
+recording of it would show a future quantum computer what a storage device
+sees, never your files or their names. A fix is planned before it ships.
 
 {% </more> %}
 

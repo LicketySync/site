@@ -29,12 +29,11 @@ devices are on and can reach each other, so a device that's always on, such
 as a home server, helps carry them. When two devices meet again, even after
 months apart, they swap only what has changed. Lickety-split.
 
-Some connections need a helper: a **hole-punch coordinator**, a computer
-that introduces two devices so they can connect directly, or, if relays
-are on, a **relay**, which passes their encrypted traffic along. A helper is
-always a computer whose person chose to help, and it can't read your files.
-Nothing like this is on until you answer setup, which will suggest using both
-([Setting up](@/setting-up.md#how-setup-will-ask) has the list).
+Two devices behind home routers can often still get through to each other, by
+both [knocking at the same moment](@/finding-each-other.md#hole-punching). The
+first time can take a quarter of an hour or more. They look each other up in
+[public trackers](@/finding-each-other.md#through-public-trackers-the-dht),
+strangers' computers that see their addresses but never carry your files.
 
 ## Locked, sealed and signed
 

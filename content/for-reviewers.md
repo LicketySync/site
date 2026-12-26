@@ -10,7 +10,11 @@ the threat model's numbered requirements (TM-1 to TM-43) so you can look each
 one up. Nothing ships yet: this describes the design in the specifications on
 the core repository's main branch, and says where today's code still differs.
 
-{{ <illustration src="for-reviewers-map.svg" alt="Two devices joined directly by a line with a padlock on it, and a home router below linking them on the local network. Above them, three helpers, each with its switch off: public trackers, drawn as a ring of small computers; a relay, a box passing a sealed envelope along; and a helper computer that coordinates hole punches for others. Nothing is on before you answer setup, which will suggest turning on public trackers, relays and hole punching, and, on computers, coordinating punches for the devices you share a folder with." width={560} height={300} /> }}
+{{ <illustration src="for-reviewers-map.svg" alt="Two devices joined directly by
+a line with a padlock on it, and a home router below linking them on the local
+network. Above them, with its switch off, the public trackers, drawn as a ring
+of small computers. Nothing is on before you answer setup, which will suggest
+turning on public trackers and hole punching." width={560} height={300} /> }}
 
 ## In brief
 
@@ -46,9 +50,8 @@ address.
 **Everything else** is reached at addresses learned while running, and only
 through features that are on: other devices that hold a folder's key (found on
 the local network, through peers, in an invite or from an address the person
-types), the nodes of the public trackers (the DHT, the Mainline DHT that
-BitTorrent also uses), relays and hole-punch coordinators (devices that pass
-the first messages between two devices so they can connect directly).
+types) and the nodes of the public trackers (the DHT, the Mainline DHT that
+BitTorrent also uses).
 
 **The home router's port-mapping service** (Universal Plug and Play, NAT-PMP
 or PCP), when the person takes the recommended settings or turns it on. The
@@ -72,22 +75,18 @@ default until the person answers; a change that allows less applies at once
 | Finding devices on the local network | Off | On |
 | Asking the home router to open a port | Off | On |
 | Public trackers (the DHT) | Off | On, in client mode |
-| Direct connections, with hole punching | Off | On |
-| Using public relays | Off | On |
-| Who may help with a hole punch? | Nobody | The fourth level: also any device yours knows of, and any public relay you've turned on |
-| Acting as a hole-punch coordinator, for the devices of the person's own shared folders (computers only) | Off | On |
-| Acting as a hole-punch coordinator, for anyone (computers only) | Off | Never suggested |
-| Acting as a relay for others (computers only) | Off | Never suggested |
+| Direct connections | Off | On |
+| Hole punching | Off | On |
 | Helping run the public trackers (server mode) | Off | Never suggested |
-| Tor (later) | Off | Not suggested |
+| Accepting secure web-style connections (WebSocket) | Off | Never suggested |
 
 {% </table_box> %}
 
-The router's port and the ways of helping others are set for the whole device.
-Every other setting is a device-wide default that each folder can override, and
-a connection serves a folder only as that folder's settings allow (TM-25).
-[Hole punching in detail](#hole-punching-in-detail) says who coordinates, and
-what that shows.
+The router's port, helping run the public trackers and accepting WebSocket
+connections are set for the whole device. Every other setting is a device-wide
+default that each folder can override, and a connection serves a folder only as
+that folder's settings allow (TM-25). [Hole punching in
+detail](#hole-punching-in-detail) says what hole punching shows.
 
 **Listening.** A device listens for other devices on its network port. The
 service also takes commands from its own command line and web interface, on a
@@ -96,9 +95,12 @@ that checks the Host and Origin headers and needs a token on every request
 (TM-21). Names and other text from other devices are only ever shown as text
 (TM-20).
 
-**On locked-down networks** devices can fall back to WebSocket. A corporate
-proxy there sees the hostname dialled, timing and volume, and only encrypted
-frames, since the inner handshake runs inside the WebSocket (threat model §5).
+**On locked-down networks**, which let out nothing but secure web traffic, a
+device can dial another by secure WebSocket, always inside TLS, if that one's
+person turned its listener on and forwarded a port to it. It isn't built yet. A
+corporate proxy there sees the hostname dialled, timing and volume, and only
+encrypted frames, since the inner handshake runs inside the WebSocket (threat
+model §5).
 
 ## What it stores, and where
 
@@ -143,22 +145,18 @@ On each device:
 
 Exact paths on disk are not fixed yet. Secrets are held in memory in types that
 are wiped when dropped, and never written to logs; logs leave out folder IDs
-and addresses by default (TM-6). Two exceptions are recorded in `suites.md`
-§4.1: beneath the network layer, the device's libp2p identity key is held in
-types that are not wiped, and is copied into the TLS and QUIC configurations;
-and the optional WebTransport listener's certificate key passes through types
-that are not wiped. Nothing anywhere records which person holds a key or made
-a change.
+and addresses by default (TM-6). One exception is recorded in `suites.md` §4.1:
+beneath the network layer, the device's libp2p identity key is held in types
+that are not wiped, and is copied into the TLS and QUIC configurations. Nothing
+anywhere records which person holds a key or made a change.
 
 ## No telemetry
 
 The programs send no telemetry, analytics, crash reports or update checks
-(TM-29, TM-31). The apps will get updates only through package managers and
-app stores, with their signatures checked before anything is unpacked, and
-never to a lower version. The browser version is the exception: it loads its
-code from licketysync.app at each visit (TM-28). Releases, when there are some,
-will be built in CI, signed and published with a software bill of materials
-and build provenance (TM-29).
+(TM-29, TM-31). The apps will get updates only through package managers and app
+stores, with their signatures checked before anything is unpacked, and never to
+a lower version. Releases, when there are some, will be built in CI, signed and
+published with a software bill of materials and build provenance (TM-29).
 
 ## The key model
 
@@ -180,14 +178,11 @@ and build provenance (TM-29).
 {% <more summary="Key strings, device identifiers and leaving someone behind"> %}
 
 - A key is written as text with a checksum, and the write key also as 24 words
-  from the BIP39 list. A key carries no address unless the sender adds one, or,
-  for invites to the browser version and one-time links for sending a file,
-  always (TM-37); an invite with addresses also names the device's hole-punch
-  coordinators that share no folder with it (TM-25). In a link the key sits
-  after the `#`, which browsers don't send to servers (TM-18). The app will
-  show or export a key only on the person's explicit action, and the write key
-  only after the system's own user check, or the key store's passphrase where
-  there is none (TM-39).
+  from the BIP39 list. A key carries no address unless the sender adds one
+  (TM-37). In a link the key sits after the `#`, which browsers don't send to
+  servers (TM-18). The app will show or export a key only on the person's
+  explicit action, and the write key only after the system's own user check, or
+  the key store's passphrase where there is none (TM-39).
 - A device has three lasting identifiers, fixed for the life of its seed
   (`keys.md` §8.1): its network ID (the libp2p peer ID, which the transport
   authenticates) and its device ID (the hash of its device key, which signs
@@ -218,7 +213,7 @@ fixed lists the libp2p TLS stack offers, as TLS does.
 | Data encryption | XChaCha20-Poly1305, 256-bit keys |
 | Hashing and key derivation | BLAKE3: labelled hash, keyed hash and key derivation |
 | Passphrases | Argon2id, 64 MiB, 3 passes, 4 lanes |
-| Transport | TLS 1.3 over QUIC and TCP, preferring the hybrid post-quantum group X25519MLKEM768; Noise XX inside WebSocket, WebTransport and WebRTC |
+| Transport | TLS 1.3 over QUIC and TCP, preferring the hybrid post-quantum group X25519MLKEM768; Noise XX inside WebSocket |
 
 {% </table_box> %}
 
@@ -227,7 +222,7 @@ fixed lists the libp2p TLS stack offers, as TLS does.
 - Each transport offers exactly one security protocol, and the suite lists are
   bound into the handshake, so a downgrade within a transport fails (TM-1,
   TM-30). Blocking UDP and raw TCP can still force a device onto the WebSocket
-  path, which is classical today.
+  path, where the other device has it on; it is classical as designed today.
 - Chunk nonces are derived from the content, so that storage devices can check
   and de-duplicate what they hold; identical pieces therefore look identical
   (TM-12). Every other nonce is random.
@@ -256,8 +251,7 @@ In short:
   files each device keeps, through chunk requests; and roughly when deletions
   were forgotten. They can test whether a guessed file is in the folder.
 - **Every device of a folder, whatever its key, and anyone who gets an invite
-  with addresses**: the device's addresses, its network ID and the hole-punch
-  coordinators it uses, through peer exchange (TM-25).
+  with addresses**: the device's addresses and its network ID.
 - **A storage device**: see
   [What a storage device sees](#what-a-storage-device-sees).
 - **The local network**, once finding devices there is on: that a device runs
@@ -285,16 +279,14 @@ In short:
   network ID and device ID, the protocols and limits it offers, and, from how
   long a refused folder proof takes, roughly how many folders it holds; not
   which folders, and not its name, which goes only to a device that opens a
-  folder with it. As the network layer is built today, a device dialling an
-  address also shows its network ID to whoever answers there, before checking
-  who answered; fixing that is part of the phase now under way (§3.1).
+  folder with it. A device dialling over QUIC or TCP checks who answered before
+  it shows its own network ID; §3.1 lists what remains.
 - **A network observer**: which addresses talk, when, for how long and how
   much, and the sizes of encrypted frames; not contents, names, keys, folder
   IDs or network IDs.
 - **A future quantum computer with recorded traffic**: what a storage device
-  sees, from WebSocket sessions and from circuits with a browser client at one
-  end; nothing from QUIC or TCP between two native ends, which use the hybrid
-  group.
+  sees, from WebSocket sessions; nothing from QUIC or TCP between two native
+  ends, which use the hybrid group.
 
 ### What a storage device sees {#what-a-storage-device-sees}
 
@@ -329,8 +321,7 @@ short of the cases below. It sees:
 - when each record arrives and from which device, which usually shows who
   wrote it;
 - the folder ID and verification key; the device IDs, names, network IDs,
-  addresses, reported keys and hole-punch coordinators of the devices it
-  connects to;
+  addresses and reported keys of the devices it connects to;
 - what each device reports about the folder: records and extra versions held,
   pieces stored, bytes still to fetch, whether it is paused and its free disk
   space; which pieces each device holds; and the folder's approximate total
@@ -348,77 +339,37 @@ pieces, whose sizes show only a file's size.
 
 ## Hole punching in detail {#hole-punching-in-detail}
 
-Hole punching arrives in the next phase, and relays later still. A coordinator
-carries only a punch's set-up, never files, and only a device that shares a
-folder with yours, or proves a key to one, can punch through to it.
+Hole punching arrives in the next phase. Version 1.0 has no helper that
+introduces two devices (a hole-punch coordinator) and no relay: two devices of
+a folder meet by themselves.
 
-{% <more summary="How it works, its numbers and its stated residuals"> %}
+{% <more summary="How it works, its limits and its stated residuals"> %}
 
 From the next phase (TM-25):
 
-- **Who coordinates.** Only a computer whose person turned on coordinating,
-  never a phone; a computer that relays also coordinates, within its relay
-  limits. Coordinating comes in two modes: for the devices of the person's own
-  shared folders only, which setup will suggest on computers, and for anyone
-  who reaches the device, which it never suggests. A coordinator needs no key
-  to any folder. Setup will suggest the fourth level of "Who may help with a
-  hole punch?", so a stranger's public relay can coordinate a folder's punches.
-- **Who learns of a coordinator.** A device a computer helps names that
-  computer, by its address and network ID, to the peers of its folders whose
-  settings allow it, and in invites to such folders that carry addresses, so
-  strangers can learn both and ask that computer for a punch. A computer that
-  shares a folder with it, whatever its mode, is named only to the peers of
-  the folders the two have open, never in an invite, though anyone who holds
-  one of those folders' keys is such a peer. A computer coordinating only for
-  the devices of its own folders always shares one, and joins only two devices
-  that have the same one of its folders open with it (`keys.md` §6.3).
-- **Who may help with a hole punch?** One of four levels, each including the
-  ones before: nobody; devices you share a folder with; also devices yours is
-  connected to directly; also any device yours knows of, and any public relay
-  you've turned on. A punch serves a folder only if both devices' settings for
-  that folder allow it; on a connection they don't allow, the folder is
-  treated as paused.
-- **How the two find a coordinator.** The device that wants to be reachable
-  keeps a standing connection with one to three coordinators its settings
-  allow, and lists them as above; never in the DHT. A device that wants to
-  reach it tries at most three of them, two at a time.
-- **What a coordinator learns.** That two devices are connecting, when, their
-  public addresses and network IDs, and which devices keep a standing
-  connection with it. It takes requests only over direct connections, and
-  never carries the sync protocol, so it never becomes a relay.
-- **Limits, by side.** On the coordinator: at most 64 KiB and 60 seconds for
-  each punch, at most 64 punches at once and 120 opened in any minute, so about
-  7.5 MiB a minute over a long run and at most about 11.5 MiB in any one
-  minute. On each device being punched to or from: at most 2 punches at once
-  and 6 a minute through one coordinator, and 4 at once and 20 a minute in
-  all.
-- **Who may punch through.** Only a device that shares a folder with yours
-  whose settings allow that coordinator, or a new one that first proves it
-  holds a key to such a folder. Anyone else learns at most that your device is
-  online and which device it is. A person left behind still qualifies through
-  the old folder until it is unlinked, with their key or through the per-peer
-  record kept for up to 90 days, and through any other folder they share.
-- **Stated residuals.** A punch tries only a few public addresses, but can
-  reach a private network behind a translator whose prefix or mapping the
-  device can't learn, or a public-looking network reached by a non-default
-  route, as with a split-tunnel VPN. A device yours admitted, or that admitted
-  yours, can make it send punch attempts to up to 8 public addresses of its
-  choosing, its own network's among them, at most 20 attempts and 160 short
-  bursts a minute. A requester your device refuses that knows its network ID
-  and coordinators can keep it from being reached through those coordinators
-  for as long as it keeps asking; its other connections are unaffected. A
-  coordinator that ignores its own caps can make the device run at most 6
-  admission handshakes a minute through it.
+- **When.** Only between two devices of one folder, and only while that folder
+  has direct connections, public trackers and hole punching on at both ends.
+- **How they meet.** Each finds the other's published address through the DHT,
+  works out the same moment from the clock and the folder's keys, and dials
+  then. A first meeting can take a quarter of an hour or more, and some pairs
+  of routers never allow one.
+- **Who gets in.** Each side expects one network ID, checked before the dialler
+  sends its certificate, and nothing of a folder crosses before both sides
+  prove a key to it. A folder whose settings don't allow the connection is
+  treated as paused on it.
+- **Limits.** At most 8 addresses for each device, public ones only; at most 4
+  meetings at once and 20 in any minute.
+- **Stated residuals.** Anyone who holds or ever held a key to a folder can
+  look up its devices' addresses and roughly when they are online. They can
+  also publish false addresses, and so make each device of the folder send a
+  few packets, which show its own address, to public addresses of their
+  choosing, several devices at about the same time. A punch tries only public
+  addresses, but can reach a private network behind a translator whose prefix
+  or mapping the device can't learn, or a public-looking network reached by a
+  non-default route, as with a split-tunnel VPN.
 
-**Relays**, from the last phase before 1.0, are public only: any computer whose
-person turned relaying on, never a phone, treated as a stranger by every
-device. A relay is told no folder, never ends the end-to-end channel, and sees
-both devices' addresses and network IDs, timing, volume and frame sizes. It
-enforces its person's limits: a weekly rate schedule, a cap on open circuits
-with a queue, a minimum transfer rate, caps for each requester counted by
-network ID and by source address, a fair share between circuits, and caps on
-reservations (starting at 2 for each network ID, 8 for each source address and
-256 in all). These numbers are starting values, fixed with the code.
+Coordinators and public relays are planned for after version 1.0. Until then,
+no device passes files between two others unless it holds a key to the folder.
 
 {% </more> %}
 
@@ -525,15 +476,11 @@ The threat model states these as accepted, or as work still to do;
   TM-24, TM-26).
 - **Hole punching**: the residuals in
   [Hole punching in detail](#hole-punching-in-detail) (TM-25).
-- **WebSocket** is classical end to end today and can be forced by blocking UDP
-  and raw TCP; a fix for its outer layer is planned for the next phase (TM-1).
-  Circuits with a browser client at one end use classical Noise.
+- **WebSocket** is classical end to end as designed today and can be forced by
+  blocking UDP and raw TCP, where a device has its listener on; it ships only
+  once that is fixed (TM-1).
 - **Transport limits** on QUIC and TCP resources are required before 1.0, and
   are being built now (TM-22's residuals (a) to (c), (h) and (i)).
-- **The browser version** trusts licketysync.app at each load; a broken-into
-  host can serve a changed version to those it expects won't check, and keys
-  taken stay usable until the folders move. A signed manifest and verifying
-  extensions are the checks (§3.8, TM-28).
 - **Out of scope**: the operating system and its keystore, malware running as
   the user, sets of files that must change together, denial of service by
   traffic volume, and coercion; there is no duress mode (§3.12).

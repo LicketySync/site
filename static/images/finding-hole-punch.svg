@@ -51,20 +51,15 @@
     <path class="none" d="M463.4 274.4H506.6"/>
   </g>
   <g class="ink">
-    <rect class="paper" x="254" y="26" width="92" height="57" rx="7.4"/>
-    <rect class="screen" x="261.4" y="33.4" width="77.3" height="42.3" rx="3.7" stroke="none"/>
-    <path class="paper" d="M290.8 83L288 95H312L309.2 83Z"/>
-    <path class="none" d="M277.9 95.9H322.1"/>
+    <circle class="paper" cx="300" cy="58" r="38"/>
+    <path class="none" d="M300 34V58L317 68"/>
   </g>
-  <g class="ink thin">
-    <path class="none" d="M280 54H320M288 46L280 54L288 62M312 46L320 54L312 62"/>
+  <g class="dot">
+    <circle cx="300" cy="58" r="3.5"/>
+    <circle cx="330" cy="58" r="2"/><circle cx="270" cy="58" r="2"/><circle cx="300" cy="88" r="2"/>
   </g>
   <path class="trail t1" d="M262 98C236 124 222 160 214 196"/>
   <path class="trail t1" d="M338 98C364 124 378 160 386 196"/>
-  <g class="ink thin">
-    <g transform="translate(214 130) rotate(-24 15 10.2)"><rect class="paper" x="0" y="0" width="30" height="20.4" rx="2.4"/><path class="none" d="M1.8 2L15 11.8L28.2 2"/></g>
-    <g transform="translate(356 130) rotate(24 15 10.2)"><rect class="paper" x="0" y="0" width="30" height="20.4" rx="2.4"/><path class="none" d="M1.8 2L15 11.8L28.2 2"/></g>
-  </g>
   <g class="ink thin">
     <path class="none" d="M216 214V198"/><rect class="paper" x="180" y="214" width="48" height="30" rx="8"/><circle class="mint" cx="193" cy="229" r="3.5" stroke="none"/><circle class="sun" cx="205" cy="229" r="3.5" stroke="none"/>
     <path class="none" d="M408 214V198"/><rect class="paper" x="372" y="214" width="48" height="30" rx="8"/><circle class="mint" cx="385" cy="229" r="3.5" stroke="none"/><circle class="sun" cx="397" cy="229" r="3.5" stroke="none"/>

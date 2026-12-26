@@ -3,10 +3,10 @@ title = "What’s ready and what’s next"
 description = "Where LicketySync stands today and what comes in what order, in plain words. No promised dates."
 +++
 
-There's nothing to download yet, so no need to hold your breath. LicketySync
-is being built in steps, and each step ends with a check it has to pass before
-it counts as done. We build and test on Linux and in the Chrome browser first.
-The order may change, and we won't promise dates.
+There's nothing to download yet, so no need to hold your breath. LicketySync is
+being built in steps, and each step ends with a check it has to pass before it
+counts as done. We build and test on Linux first. The order may change, and we
+won't promise dates.
 
 Early test versions, numbered 0.x, may come out before version 1.0. They'll do
 less, but what they do will work, and we'll have reviewed and tested it first.
@@ -50,35 +50,47 @@ that break things on purpose.
 
 [Public trackers](@/finding-each-other.md#through-public-trackers-the-dht),
 [hole punching](@/finding-each-other.md#hole-punching), asking your router to
-open a port, invites that can carry your addresses, and
-[storage devices](@/sharing.md#three-keys-three-kinds-of-access) that keep a
-copy they can't open. Its check: two home networks sync, and a recording of
-every packet shows LicketySync contacted nothing it shouldn't.
+open a port, invites that can carry your addresses, and [storage
+devices](@/sharing.md#three-keys-three-kinds-of-access) that keep a copy they
+can't open. The first meeting of two devices behind home routers can take a
+quarter of an hour or more. Its check: two home networks sync, and a recording
+of every packet shows LicketySync contacted nothing it shouldn't.
 
-## Then: the apps
+## Then: the rest of the toolbox
 
-- **For computers**, Linux first, then Windows and macOS: a friendly window,
-  keys shown as QR codes, notices in the corner of your screen, sync status
-  on files in your file manager, and installers.
-- **For phones**, Android and iOS, built alongside the computer app.
+- [secure web-style
+  connections](@/finding-each-other.md#when-nothing-gets-through), for networks
+  that let nothing else through;
+- more ways to keep old versions, a weekly schedule for when to sync, proxies,
+  and a background check that the files on disk are still sound.
 
-## After that: the rest of the toolbox
+## Along the way: the apps
 
-[Choosing what each device keeps](@/features.md#devices), more ways to keep old
-versions, a weekly schedule for when to sync, proxies and a background check
-that the files on disk are still sound.
+- **For computers**: Linux first, Windows right after, macOS later. On Linux
+  it's one program for everything: a page in your web browser, an icon by the
+  clock, a text screen for computers without a desktop, and the command line.
+  Keys show as QR codes, and there are installers and a copy you can carry on a
+  USB stick.
+- **For phones**: Android first, then iPhone, both after the toolbox.
 
-## The browser version
+## Last: the extras
 
-A shared folder in Chrome, with nothing to install, at licketysync.app, and
-one-time links for sending a single file. It needs only the internet step
-before it, so it may arrive before the apps are done.
+A small mark on each file that shows whether it's in sync, and packages for
+home storage boxes.
 
-## Last: relays and Tor
+Then a careful testing pass by hand, and version 1.0 after it.
 
-[Public relays](@/finding-each-other.md#relays), Tor, and files your system
-shows without keeping them on the device. Then a careful testing pass by
-hand, and version 1.0 after it.
+## After 1.0
+
+- **Version 1.1:** [choosing what each device
+  keeps](@/choosing-what-syncs.md#choosing-what-each-device-keeps), with a way
+  to free up space and files that download only when you open them. Until then,
+  every device keeps every file of its folders, and phones do too.
+- **Version 1.2:** help for devices that can't reach each other. Helpers will
+  introduce them, and **public relays**, volunteers' computers, will pass
+  encrypted traffic between them.
+- **Maybe one day:** a version that runs in your web browser, with nothing
+  installed.
 
 {% <note> %}
 **For the curious.** The

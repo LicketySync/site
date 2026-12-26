@@ -93,12 +93,12 @@ supports them (on Windows, just “read-only”), unless you turn that off.
 
 ## Choosing what each device keeps
 
-Later, you'll be able to keep only some of a folder's files on a device. The
-device will still list every file, and fetch any of them when you ask, ahead
-of everything else. “Free up space” will remove a file only while another
-connected device holds a full copy, so the copy you free up is never the
-only one around. The
-devices you share the folder with will be able to tell which files you keep.
+In version 1.0, each device keeps every file of a folder. Version 1.1 will let
+you keep only some of them on a device. The device will still list every file,
+and fetch any of them when you ask, ahead of everything else. “Free up space”
+will remove a file only while another connected device holds a full copy, so
+the copy you free up is never the only one around. The devices you share the
+folder with will be able to tell which files you keep.
 [Features](@/features.md#devices) shows when it comes.
 
 {% <note> %}

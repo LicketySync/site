@@ -5,8 +5,8 @@ description = "What LicketySync will do, in plain words, and whether each part i
 
 Nothing on this page ships yet: LicketySync is still being built, and there's
 nothing to download. Here's what it will do. Each feature says whether it's
-being built now, coming next or coming later;
-[What's ready and what's next](@/whats-next.md) has the order, without dates.
+being built now, coming next, coming later or coming after 1.0; [What's ready
+and what's next](@/whats-next.md) has the order, without dates.
 
 ## Syncing
 
@@ -16,8 +16,7 @@ being built now, coming next or coming later;
 ### Folders that stay the same
 
 Every device that holds one of a folder's keys will keep its own copy, with
-changes travelling from device to device. No account, and nothing in between
-but a relay, when one is needed and relays are on.
+changes travelling from device to device. No account, and nothing in between.
 
 <p class="status">Being built now</p>
 
@@ -39,14 +38,14 @@ its way.
 
 ### Anywhere on the internet
 
-Devices will find each other through public trackers (the DHT). Where a
-helper is available, they'll try hole punching, which gets through most home
-routers, not all, and when nothing else works, they'll fall back to public
-relays. Setup will
-suggest all three, and each is your choice:
-[Setting up](@/setting-up.md#how-setup-will-ask) explains them.
+Devices will find each other through public trackers (the DHT), and try hole
+punching, which gets through many home routers, not all. The first time can
+take a quarter of an hour or more. Where it never works, a device of yours that
+both can reach, such as one that's always on at home, passes the changes along.
+Setup will suggest both, and each is your choice: [Setting
+up](@/setting-up.md#how-setup-will-ask) explains them.
 
-<p class="status">Coming next, relays later</p>
+<p class="status">Coming next</p>
 
 </div>
 <div class="card">
@@ -178,11 +177,12 @@ whether other files they have are in it.
 
 ### Choose what each device keeps
 
-You'll be able to keep only some of a folder's files on a device, and fetch
-the others when you need them. The devices you share it with can tell which
-ones ([more](@/choosing-what-syncs.md#choosing-what-each-device-keeps)).
+You'll be able to keep only some of a folder's files on a device, and fetch the
+others when you need them. The devices you share it with can tell which ones
+([more](@/choosing-what-syncs.md#choosing-what-each-device-keeps)). Until then,
+every device keeps every file, phones too.
 
-<p class="status">Coming later</p>
+<p class="status">Coming after 1.0</p>
 
 </div>
 </div>
@@ -206,21 +206,9 @@ export keys as links and files.
 
 ### Apps for computers and phones
 
-Apps with a friendly window, and keys shown as QR codes. On a computer, some
-warnings will also show as a notification.
-
-<p class="status">Coming later</p>
-
-</div>
-<div class="card">
-
-{{ <illustration src="features-browser.svg" alt="" width={120} height={90} /> }}
-
-### The browser version
-
-A shared folder in your web browser, with nothing to install. It will load from
-licketysync.app each time, so you'll be trusting that site. An invite meant for
-the browser version, and a one-time file link, will carry your addresses.
+On a computer, a friendly page in your web browser and an icon by the clock; on
+a phone, an app. Both show keys as QR codes. On a computer, some warnings will
+also show as a notification.
 
 <p class="status">Coming later</p>
 

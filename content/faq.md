@@ -24,20 +24,16 @@ in mind.
 
 ### Is there a cloud, or a server?
 
-There's no server you didn't turn on, and no company holds your files. A few
-helpers that setup will suggest turning on, such as public trackers and relays,
-are other people's computers, and none of them can open your files. The
-browser version will be the one exception (see the next question). See
-[How it works](@/how-it-works.md#device-to-device).
+There's no server you didn't turn on, and no company holds your files. The
+public trackers, which setup will suggest turning on, are other people's
+computers, and none of them can open your files. See [How it
+works](@/how-it-works.md#device-to-device).
 
-### What about the browser version?
+### Can I use it in a web browser?
 
-It will load from licketysync.app each time you open it, so that site will see
-your address and when you open it. It isn't sent your keys or files, but a
-changed copy could take them, so you'd be trusting the site to serve the real
-one; the desktop app or a page-checking browser extension will be able to
-check. See
-[The browser version will trust its website](@/risks.md#the-browser-version-will-trust-its-website).
+You'll open LicketySync's own page in your browser, on the computer it runs on.
+A version that runs in a browser with nothing installed isn't planned for 1.0;
+it may come later.
 
 ### Do I need an account?
 
@@ -125,15 +121,14 @@ files, roughly how big, and when and from which device they change. See
 
 ### Can anyone tell what I'm sharing?
 
-Nobody can read your files or their names without a write or read key, but
-some things show. Anyone watching the network, and any relay you use, sees
-which addresses talk, when and how much; with local network discovery on,
-people there can see that your device runs LicketySync; and, with the local
-network or public trackers on, anyone who has had or seen one of a folder's
-keys can tell where it's offered. Someone
-running a storage device who knows some of the folder's files, or got files
-of their choosing into it, can in time test whether other files they have are
-in it. See [Who sees what](@/privacy.md#who-sees-what).
+Nobody can read your files or their names without a write or read key, but some
+things show. Anyone watching the network sees which addresses talk, when and
+how much; with local network discovery on, people there can see that your
+device runs LicketySync; and, with the local network or public trackers on,
+anyone who has had or seen one of a folder's keys can tell where it's offered.
+Someone running a storage device who knows some of the folder's files, or got
+files of their choosing into it, can in time test whether other files they have
+are in it. See [Who sees what](@/privacy.md#who-sees-what).
 
 ## Devices and networks
 
@@ -148,8 +143,8 @@ as they would to remove a person. See
 
 ### Will it work on my phone?
 
-Not yet: the apps for computers and phones come later. A phone can be helped to
-connect, but it never helps others as a relay or a hole-punch coordinator. See
+Not yet: the apps for computers and phones come later. In version 1.0 a phone
+keeps every file of the folders you put on it. See
 [Features](@/features.md#apps).
 
 ### Will my company's network block it?
@@ -168,20 +163,18 @@ problem. It never changes your system's settings by itself. See
 
 ### What's "hole punching"?
 
-A trick that lets two devices behind home routers reach each other directly: a
-helper, the hole-punch coordinator, passes their first few messages, then both
-knock at once. The coordinator never carries your files. With the recommended
-settings it can be a stranger's public relay, which learns that your two
-devices are connecting and when, and their addresses. See
-[Hole punching](@/finding-each-other.md#hole-punching) and
-[Who may help with a hole punch?](@/setting-up.md#who-may-help-with-a-hole-punch)
+A trick that lets two devices behind home routers reach each other directly:
+both work out the same moment and knock at once, and most routers take the
+other's knock for a reply. The first time can take a quarter of an hour or
+more, and with some routers it never works. See [Hole
+punching](@/finding-each-other.md#hole-punching) and [the
+setting](@/setting-up.md#use-hole-punching).
 
 ### Does it phone home?
 
-The programs you install don't: they have no server of their own to call, no
-telemetry (reports about how you use it) and no update checks. They reach out
-only to other devices, and to the helpers your settings allow. The browser
-version will load from licketysync.app each time you open it. See
+No. The programs you install have no server of their own to call, no telemetry
+(reports about how you use it) and no update checks. They reach out only to
+other devices, and to the public trackers if your settings allow them. See
 [Setting up](@/setting-up.md#what-stays-the-same-whatever-you-choose).
 
 ### What do all these words mean?

@@ -35,8 +35,8 @@ no cloud to trust and no server you didn't turn on.
 
 Your files and their names go only to devices that hold one of the folder's
 keys, and every connection is encrypted. Nothing is on until you answer setup.
-It will suggest helpers such as public trackers and relays: computers you
-don't know, which see your addresses but can't open your files.
+It will suggest public trackers: computers you don't know, which see your
+address but can't open your files.
 
 </div>
 <div class="card">
@@ -122,9 +122,8 @@ already had.
 
 LicketySync is in development, and there's nothing to download yet. Syncing
 between computers on one network, from the command line, is being built now;
-finding each other across the internet comes next, then apps for computers
-and phones, and a version that runs in your web browser.
-[What's ready and what's next](@/whats-next.md) has the whole order.
+Windows and finding each other across the internet come next, then the apps for
+phones. [What's ready and what's next](@/whats-next.md) has the whole order.
 
 LicketySync is open source, under the Mozilla Public License 2.0. The code
 and the design specifications are on
@@ -133,6 +132,5 @@ and the design specifications are on
 ## Before you trust it with your files
 
 Every sync tool makes trade-offs, and we'd rather you hear about ours from us.
-The [Risks](@/risks.md) page explains what each key holder can see, what
-helpers on the internet such as relays learn and when a deleted file can come
-back.
+The [Risks](@/risks.md) page explains what each key holder can see, what others
+on the internet learn and when a deleted file can come back.

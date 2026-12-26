@@ -18,32 +18,25 @@ Setup will ask once, and suggest the recommended settings:
 - asking your router to open a port (a numbered door that lets other devices
   reach yours);
 - public trackers, only to look things up and announce your device;
-- hole punching, with help from any device yours knows of, public relays
-  among them;
-- on computers, helping the devices you share a folder with punch through;
-- public relays.
+- direct connections, with hole punching, which gets two devices behind home
+  routers through to each other.
 
 Say yes, and they'll be on. Say no, and setup will show you the settings, each
 at its default (on for the recommended settings, off for the rest), so you can
 pick each one yourself; nothing is on until you confirm them. Either way,
 you'll be able to turn any of them off before a folder starts to sync. The
-recommended settings will never turn on [Act as a relay](#act-as-a-relay) or
-[Help run the public trackers](#help-run-the-public-trackers), and they will
-turn on [Act as a hole-punch coordinator](#act-as-a-hole-punch-coordinator)
-only for the devices you share a folder with. And until you answer, nothing is
-on: LicketySync contacts nothing you didn't turn on.
+recommended settings will never turn on [Help run the public
+trackers](#help-run-the-public-trackers). And until you answer, nothing is on:
+LicketySync contacts nothing you didn't turn on.
 
 ## What stays the same, whatever you choose
 
-- Your files go only to devices that hold one of the folder's keys. If relays
-  are on, they can also pass through a relay on the way, still encrypted.
+- Your files go only to devices that hold one of the folder's keys.
 - Every connection is encrypted, and so are your files and their names, before
   they leave your device.
-- No helper can open your files or read their names.
+- No computer that lacks a key can open your files or read their names.
 - The programs you install have no server of their own to call: no account, no
-  telemetry (reports about how you use it), no update checks. The browser
-  version will be the exception: it will load from licketysync.app each time
-  you open it.
+  telemetry (reports about how you use it), no update checks.
 
 ## Your device's settings, and each folder's
 
@@ -55,7 +48,9 @@ device's. A folder syncs only over the connections its own settings allow, and
 your other folders carry on.
 
 A few more settings belong to the whole device only: asking your router to open
-a port, and [helping others](#helping-others).
+a port, [helping run the public trackers](#help-run-the-public-trackers) and
+accepting [secure web-style
+connections](@/finding-each-other.md#when-nothing-gets-through).
 
 ## Find devices on your local network?
 
@@ -95,9 +90,8 @@ More on [How devices find each other](@/finding-each-other.md#on-your-local-netw
 {{ <illustration src="setting-up-direct.svg" alt="" width={120} height={96} /> }}
 
 Direct connections let your devices reach each other straight across the
-internet, with nothing in the middle. Hole punching
-([Who may help with a hole punch?](#who-may-help-with-a-hole-punch)) is how two
-devices behind home routers get through.
+internet, with nothing in the middle. [Hole punching](#use-hole-punching) is
+how two devices behind home routers get through.
 
 - {{ <lead_in text="What you get:" /> }} a straight line between your devices,
   with nobody in between carrying your data.
@@ -132,7 +126,7 @@ that lets other devices reach yours, for a limited time, and close it again
 when LicketySync stops.
 
 - {{ <lead_in text="What you get:" /> }} other devices can reach yours directly
-  more often, so you'll need hole punching and relays less.
+  more often, so you'll need hole punching less.
 - {{ <lead_in text="What it costs and shows:" /> }} while the port is open,
   anyone on the internet can reach it and learn that your device runs
   LicketySync, and what any device that reaches yours learns
@@ -144,53 +138,27 @@ when LicketySync stops.
 
 More on [How devices find each other](@/finding-each-other.md#your-router-may-open-a-door).
 
-## Who may help with a hole punch?
+## Use hole punching?
 
 {{ <illustration src="setting-up-hole-punch.svg" alt="" width={120} height={96} /> }}
 
-Hole punching lets two devices behind home routers reach each other directly. A
-helper, the hole-punch coordinator, passes their first few messages so each
-learns the other's address; then both knock at once, and most routers let them
-through. The coordinator never carries your files.
+Hole punching lets two devices behind home routers reach each other directly.
+They look up each other's address in the public trackers, both work out the
+same moment to call, and most routers take the other's call for a reply. Apart
+from that lookup, no other computer is involved.
 
-This setting picks who may be that helper for a folder. Each choice includes
-the ones before it:
-
-1. **Nobody.** No hole punches for this folder.
-2. **Devices you share a folder with.**
-3. **Also devices yours is connected to directly.**
-4. **Also any device yours knows of, and any public relay you've turned on.**
-
-- {{ <lead_in text="What you get:" /> }} the further down the list, the more
-  devices can help. A punch serves a folder only if both devices' settings for
-  it allow the helper, and it works with most home routers, not all.
-- {{ <lead_in text="What it costs and shows:" /> }} a coordinator learns that
-  your two devices are connecting and when, their addresses and network IDs,
-  but no folder, key or file. The further down the list, the more devices can
-  learn this. At the last choice, which the recommended settings use, every
-  helper your devices use, a stranger's public relay among them, learns that
-  they are connecting and when, and their addresses. A helper never carries
-  file data. Only a device that shares a folder with yours, or that proves it
-  holds a key to one, can punch through to you; anyone else gets no punch.
-- {{ <lead_in text="The setting:" /> }} hole punching is in the recommended
-  settings, at the last choice. Each folder can change it.
+- {{ <lead_in text="What you get:" /> }} a direct connection where neither side
+  has an open port. The first meeting can take a quarter of an hour or more. It
+  works with many home routers, not all.
+- {{ <lead_in text="What it costs and shows:" /> }} anyone who has ever had or
+  seen one of the folder's keys can look up your device's address, see roughly
+  when it's online, and make it send a few tiny bursts of traffic to public
+  addresses they pick; LicketySync limits how many. Without a key, nobody gets
+  into a folder.
+- {{ <lead_in text="The setting:" /> }} in the recommended settings. Each
+  folder can change it, and it works for a folder only while direct connections
+  and [public trackers](#use-public-trackers) are on for it too.
 - {{ <lead_in text="When:" /> }} next.
-
-{% <more summary="What hole punching shows, in full"> %}
-
-When your device can't be reached directly, it keeps a small standing
-connection with up to three coordinators, so each of them knows your network
-ID and that your device can be reached through it, for as long as that
-connection lasts. The devices you share folders with learn which coordinators
-your device uses, and anyone you give an invite that carries your addresses
-learns those that share no folder with it.
-Someone else who tries to punch through learns at most that your device is
-online, and which device it is. A device that is let in for a punch can make
-yours send a few tiny bursts of traffic to public addresses it picks;
-LicketySync limits how many. Phones never coordinate, though they can be
-helped.
-
-{% </more> %}
 
 More on [How devices find each other](@/finding-each-other.md#hole-punching).
 
@@ -230,93 +198,12 @@ recommended settings never do.
 
 More on [How devices find each other](@/finding-each-other.md#through-public-trackers-the-dht).
 
-## Use public relays?
-
-{{ <illustration src="setting-up-relay.svg" alt="" width={120} height={96} /> }}
-
-A relay passes encrypted traffic between two devices that can't reach each
-other any other way, like a courier with sealed envelopes: it carries them, but
-can't open them.
-
-- {{ <lead_in text="What you get:" /> }} your devices can still sync when no
-  direct line between them can be made.
-- {{ <lead_in text="What it costs and shows:" /> }} every relay is public, so it
-  may be a stranger's computer. It's shared, within limits its person sets, so
-  it can be slower, and it can delay or cut a connection. It can't change
-  what's inside. It sees both devices' addresses and network IDs, when they
-  talk and how much, but not which folder, and nothing it can read.
-- {{ <lead_in text="The setting:" /> }} using public relays is in the
-  recommended settings. Each folder can change it.
-- {{ <lead_in text="When:" /> }} later.
-
-More on [How devices find each other](@/finding-each-other.md#relays).
-
-## Connect through Tor?
-
-{{ <illustration src="setting-up-tor.svg" alt="" width={120} height={96} /> }}
-
-Tor is a network run by volunteers that passes connections through several
-computers in turn. LicketySync plans to support it later. Like most of the
-others, it will be a setting for your whole device that each folder can
-change. What it
-gives, costs and shows will be on this page once it's designed.
-
-## Helping others
-
-Three settings let your device help other people's. They belong to the whole
-device, never to a folder. Acting as a hole-punch coordinator and helping run
-the public trackers come next; acting as a relay comes later. Acting as a relay
-and as a hole-punch coordinator are for computers only: a phone can be helped,
-but never helps. Of the three, the recommended settings will turn on only Act as a
-hole-punch coordinator, on computers, and only for the devices you share a
-folder with.
-
-### Act as a relay
-
-Your computer passes encrypted traffic between other devices, within limits you
-set.
-
-{% <more summary="Acting as a relay, in full"> %}
-
-You set how fast, at which times and how many at once. It announces itself
-only in the ways you turn on, its users learn its address and network ID, and
-it sees what any relay sees. There's no private relay: to it, even your own
-devices are strangers. A computer that relays also helps with hole punches.
-
-{% </more> %}
-
-### Act as a hole-punch coordinator
-
-Your computer helps two devices start a hole punch by passing a few small
-messages, never files. When your computer helps a device, that device passes
-your computer's address and network ID on to devices it shares folders with,
-so people you don't know can learn them and ask your computer for a punch.
-
-{% <more summary="Acting as a coordinator, in full"> %}
-
-It will come in two kinds:
-
-- **For the devices you share a folder with.** The recommended settings will
-  turn this on, on computers. Your computer helps only those devices, and a
-  device it helps names it only to the devices of the folders you share, never
-  in an invite; but anyone who holds one of those folders' keys is one of
-  them.
-- **For anyone who reaches your computer.** Off unless you turn it on; the
-  recommended settings never will. A device it helps that shares no folder
-  with it can also name it in its invites.
-
-Either way, it uses far less of your connection than a relay. Every device it
-connects to is told that it helps, and it learns what any coordinator learns.
-[Hole punching in detail](@/for-reviewers.md#hole-punching-in-detail) has its
-limits.
-
-{% </more> %}
-
-### Help run the public trackers
+## Help run the public trackers?
 
 Your device answers other devices' lookups in the directory, within limits on
 how much each one can ask, so strangers' devices will contact it; without this,
-it only asks.
+it only asks. It belongs to the whole device, the recommended settings never
+turn it on, and it comes next.
 
 ## Changing your mind
 

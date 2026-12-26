@@ -45,10 +45,6 @@ The second version kept when two changes to one file collide. It sits beside
 the file as an ordinary file until you delete it. Nothing is merged and nothing
 is lost.
 
-### Coordinator
-
-See [hole-punch coordinator](@/glossary.md#hole-punch-coordinator).
-
 ### Deletion brake
 
 A pause for when lots of files vanish from a device's own disk at once, say
@@ -58,10 +54,10 @@ keeps those.
 
 ### Device
 
-A computer, phone or web browser running LicketySync. Any device that connects
-to it learns its [network ID](@/glossary.md#network-id) and
-[device ID](@/glossary.md#device-id); its name, which you choose, shows only to
-the devices it opens a folder with.
+A computer or phone running LicketySync. Any device that connects to it learns
+its [network ID](@/glossary.md#network-id) and [device
+ID](@/glossary.md#device-id); its name, which you choose, shows only to the
+devices it opens a folder with.
 
 ### Device ID
 
@@ -110,17 +106,9 @@ downloads in progress. It never syncs.
 
 ### Hole punching
 
-A way for two devices behind home routers to reach each other directly. A
-helper passes their first few messages, then both knock at the same moment,
-and most routers let them through. See
-[How devices find each other](@/finding-each-other.md#hole-punching).
-
-### Hole-punch coordinator
-
-The helper in a hole punch: a computer whose person turned on helping with hole
-punches, or a public relay, which helps too. It passes a few small messages and
-never your files. It learns that two devices are connecting and when, their
-addresses and network IDs, but no folder, key or file.
+A way for two devices behind home routers to reach each other directly. Both
+work out the same moment and knock at once, and most routers let them through.
+See [How devices find each other](@/finding-each-other.md#hole-punching).
 
 ### Ignore file
 
@@ -138,8 +126,7 @@ sealed, so it can't read the names.
 ### Invite
 
 One of a folder's keys, ready to send as a QR code, a link or a file. It
-carries your device's addresses only if you add them; an invite meant for the
-browser version, and a one-time file link, add them for you.
+carries your device's addresses only if you add them.
 
 ### Key
 
@@ -231,16 +218,17 @@ its own changes are never sent to anyone.
 
 ### Relay
 
-A go-between that passes encrypted traffic between two devices that can't
-reach each other any other way, without being able to read it. Every relay is
-public, so it may be a stranger's computer, and none is used unless relays are
-on, which setup will suggest. See [Setting up](@/setting-up.md#use-public-relays).
+A go-between that passes encrypted traffic between two devices that can't reach
+each other any other way. LicketySync has none; public relays are planned for
+after version 1.0. A device of yours that's always on can do much the same: see
+[How devices find each
+other](@/finding-each-other.md#when-nothing-gets-through).
 
 ### Router
 
 The box that connects a home or office to the internet. It usually turns away
 connections it didn't ask for, which is why devices behind routers need hole
-punching, or a relay, to reach each other across the internet.
+punching to reach each other across the internet.
 
 ### Sealed key
 
@@ -277,11 +265,6 @@ change travels to the others.
 
 Reports a program sends home about how you use it. The LicketySync programs
 you install send none.
-
-### Tor
-
-A network run by volunteers that passes connections through several computers
-in turn. LicketySync plans to support it later.
 
 ### Unlinking
 
