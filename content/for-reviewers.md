@@ -204,9 +204,9 @@ published with a software bill of materials and build provenance (TM-29).
 ## Cryptography in brief
 
 Suite 1, from `suites.md`, is one fixed set for keys and records: its parts are
-never negotiated, and a folder's suite is fixed by its keys (TM-30). The
-transport's TLS 1.3 chooses its key-exchange group and cipher suite from the
-fixed lists the libp2p TLS stack offers, as TLS does.
+never negotiated, and a folder's suite is fixed by its keys (TM-30). Over QUIC
+and TCP, TLS 1.3 has one key-exchange group, with nothing to fall back to, and
+chooses its cipher suite from the fixed list the libp2p TLS stack offers.
 
 {% <table_box label="Suite 1 algorithms"> %}
 
@@ -216,7 +216,7 @@ fixed lists the libp2p TLS stack offers, as TLS does.
 | Data encryption | XChaCha20-Poly1305, 256-bit keys |
 | Hashing and key derivation | BLAKE3: labelled hash, keyed hash and key derivation |
 | Passphrases | Argon2id, 64 MiB, 3 passes, 4 lanes |
-| Transport | TLS 1.3 over QUIC and TCP, preferring the hybrid post-quantum group X25519MLKEM768; Noise XX inside WebSocket |
+| Transport | TLS 1.3 over QUIC and TCP, with the hybrid post-quantum group X25519MLKEM768 only; Noise XX inside WebSocket |
 
 {% </table_box> %}
 
