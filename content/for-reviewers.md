@@ -7,7 +7,7 @@ This page is for people checking LicketySync against a policy: IT teams,
 compliance and privacy reviewers. It's more precise than the rest of the
 manual, holds the numbers and mechanisms the other pages leave out, and cites
 the threat model's numbered requirements (TM-1 to TM-43) so you can look each
-one up. Nothing ships yet: this describes the design in the specifications on
+one up. {% if config.extra.release.version %}Only early test versions are out: this describes{% else %}Nothing ships yet: this describes{% endif %} the design in the specifications on
 the core repository's main branch, and says where today's code still differs.
 
 {{ <illustration src="for-reviewers-map.svg" alt="Two devices joined directly by
@@ -158,10 +158,13 @@ anywhere records which person holds a key or made a change.
 The programs send no telemetry, analytics, crash reports or update checks
 (TM-29, TM-31). The apps will get updates only through package managers and app
 stores, with their signatures checked before anything is unpacked, and never to
-a lower version. Releases, when there are some, will be built in CI, built
+a lower version. {% if config.extra.release.version %}Releases are built in CI, built
 again and compared on a computer of our own, signed with keys that are never on
 GitHub, and published with a software bill of materials and build provenance
-(TM-29).
+(TM-29).{% else %}Releases, when there are some, will be built in CI, built
+again and compared on a computer of our own, signed with keys that are never on
+GitHub, and published with a software bill of materials and build provenance
+(TM-29).{% endif %}
 
 ## The key model
 
@@ -498,7 +501,7 @@ The threat model states these as accepted, or as work still to do;
 The specifications, a simulator that runs the sync engine on many simulated
 devices, and the `keys`, `protocol`, `index`, `engine` and `net` crates exist,
 with an SQLite store for the index (in the `daemon` crate) and the one path resolver for the disk (in the `fs` crate);
-nothing syncs on a real disk or network yet, and no key is stored on disk.
+{% if config.extra.release.version %}early test versions sync on one local network, on Linux.{% else %}nothing syncs on a real disk or network yet, and no key is stored on disk.{% endif %}
 Deletions are already forgotten by the signed watermark, with no clock rule.
 Files are still cut into fixed-size pieces rather than at key-derived places.
 Today's engine holds at most 256 folders on a device and syncs at most 64 with

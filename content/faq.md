@@ -15,10 +15,12 @@ company cloud. More in [How it works](@/how-it-works.md).
 
 ### Can I download it yet?
 
-Not yet. The design is written down and tested on many simulated devices, and
+{% if config.extra.release.version %}Yes, as an early test version for [Linux](@/installing-on-linux.md) and the
+[Raspberry Pi](@/installing-on-a-raspberry-pi.md), for folders you have backed
+up. We won't promise dates for the rest.{% else %}Not yet. The design is written down and tested on many simulated devices, and
 syncing between computers on one network is being built. Early test
 versions may come out before version 1.0, for folders you have backed up. We
-won't promise dates.
+won't promise dates.{% endif %}
 [What's ready and what's next](@/whats-next.md) shows the order we have
 in mind.
 

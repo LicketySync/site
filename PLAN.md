@@ -21,6 +21,8 @@ the contents on Home. A new page goes into that list in its place.
 | --- | --- | --- | --- | --- |
 | – | Home | `_index.md` | What LicketySync is, why you'd want it, that your files and their names are private by default and it's easy to share, that it's still being built, and where to go next. | Everyone, on a first visit |
 | 1 | How it works | `how-it-works.md` | Folders, keys and devices that sync with each other: no account, and no server you didn't turn on. | Anyone curious, before trying it |
+| – | Installing on Linux | `installing-on-linux.md` | Which file, how to install, open, update, check and remove it. A draft until a version is out. | Someone with a Linux computer |
+| – | Installing on a Raspberry Pi | `installing-on-a-raspberry-pi.md` | Which models work, installing, and a Pi without a screen. A draft until a version is out. | Someone with a Raspberry Pi |
 | 2 | Setting up | `setting-up.md` | What the guided setup will suggest, and each choice with what it gives you, what it costs, and what it shows to whom. | Someone setting it up (once there is something to set up) |
 | 3 | Sharing | `sharing.md` | Files and their names private by default; sharing with people; the three kinds of key; sharing more widely, when both sides use public trackers; removing someone means making new keys. | Anyone sharing a folder |
 | 4 | How devices find each other | `finding-each-other.md` | The local network, public trackers and hole punching, explained simply, with what each one shows and to whom. | Anyone whose devices are not on one network, or who wonders what "hole punching" means |
@@ -35,7 +37,7 @@ the contents on Home. A new page goes into that list in its place.
 | 13 | Questions and answers | `faq.md` | Short answers to common questions, each linking to the page with the details. | Everyone |
 | 14 | Glossary | `glossary.md` | Short definitions of the words the manual uses. | Everyone, looked up rather than read |
 
-Home and all fourteen pages are written, in the voice of the tone guide below.
+Home and all the pages are written, in the voice of the tone guide below.
 A change to the site is published once it is reviewed.
 
 ### What each page covers
@@ -47,6 +49,13 @@ A change to the site is published once it is reviewed.
   are signed with the folder's write key, so devices accept changes only from
   it. When two changes collide, both are kept (a conflict copy). Replaced and
   deleted files go to an archive.
+- **Installing on Linux, Installing on a Raspberry Pi.** Every command on them
+  has been run on a real system with a package built as for a release, except the
+  `armhf` ones, which wait for a 32-bit Raspberry Pi; run them again when one
+  changes. Every version, address and key comes from `[extra.release]` in
+  `config.toml`. A test version says so first ("This is an early test version.
+  Use it only for folders you have backed up."). Later parts, such as starting
+  with the computer, join when they are built.
 - **Setting up.** What the guided setup will suggest, and the settings behind
   it, one per connection choice. Describe the choices, not the screens: the
   specifications set out the settings, not how setup shows them. Every choice
@@ -174,8 +183,9 @@ A change to the site is published once it is reviewed.
 
 ### Later, once there is something to download
 
-Download, Screenshots (captured in CI from the real app), Releases, Compare,
-Limitations, Contribute: the pages the site's README listed before this plan.
+Installing on Windows and macOS, Screenshots (captured in CI from the real app),
+Releases, Compare, Limitations, Contribute: the pages the site's README listed
+before this plan.
 Each joins the reading order when it has something true to say. "Docs" is
 this manual. The Troubleshooting pages, one per problem code at
 `/troubleshooting/<code>` (`watch-limit` first), each land with the change
@@ -224,7 +234,8 @@ something goes wrong.
   every sentence against them before it ships, and again when they change.
   Where a page and the specifications disagree, raise it; never quietly pick
   one. Where they are silent, ask; never guess.
-- **Nothing ships yet. Say so plainly.** Never describe a feature as
+- **Nothing ships yet. Say so plainly.** (What changes with the first version is
+  written beside it already, in `{% if config.extra.release.version %}`.) Never describe a feature as
   available when it is not. Describe how the design works in the present
   tense ("every connection is encrypted"); describe anything a person would
   do or see in an app, and anything planned for later, in the future tense

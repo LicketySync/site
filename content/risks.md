@@ -5,7 +5,7 @@ description = "Where your risks are, how they would show up, how much they matte
 
 We'd rather you hear about the trade-offs from us. Here are the risks in
 LicketySync's design, the big ones first, each with how much it matters and
-what to do. There's nothing to download yet, so this is about the design.
+what to do. {% if config.extra.release.version %}Early test versions don't do all of it yet.{% else %}There's nothing to download yet, so this is about the design.{% endif %}
 
 {{ <illustration src="risks-umbrella.svg" alt="An umbrella keeping the rain off a folder, with a few drops falling around it: LicketySync is built to have your files’ back." width={360} height={240} /> }}
 

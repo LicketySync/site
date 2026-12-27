@@ -3,20 +3,24 @@ title = "What’s ready and what’s next"
 description = "Where LicketySync stands today and what comes in what order, in plain words. No promised dates."
 +++
 
-There's nothing to download yet, so no need to hold your breath. LicketySync is
-being built in steps, and each step ends with a check it has to pass before it
+{% if config.extra.release.version %}An early test version is out for [Linux](@/installing-on-linux.md) and the
+[Raspberry Pi](@/installing-on-a-raspberry-pi.md). LicketySync is still
+being{% else %}There's nothing to download yet, so no need to hold your breath. LicketySync is
+being{% endif %} built in steps, and each step ends with a check it has to pass before it
 counts as done. We build and test on Linux first. The order may change, and we
 won't promise dates.
 
-Early test versions, numbered 0.x, may come out before version 1.0. They'll do
+{% if config.extra.release.version %}Early test versions are numbered 0.x. They do
+less than version 1.0 will, but we've reviewed and tested what they do.
+They're for trying out, on folders you have backed up.{% else %}Early test versions, numbered 0.x, may come out before version 1.0. They'll do
 less, but what they do will work, and we'll have reviewed and tested it first.
-They'll be for trying out, on folders you have backed up.
+They'll be for trying out, on folders you have backed up.{% endif %}
 
 {{ <illustration src="whats-next-path.svg" alt="A winding dotted path with flags along it. The first flag is ticked; Zippy, LicketySync’s smiling folder, walks towards the second; more flags lead on to a burst of sparkles at the end." width={560} height={220} /> }}
 
 ## Ready today
 
-The groundwork, with nothing for you to run yet:
+{% if config.extra.release.version %}The groundwork:{% else %}The groundwork, with nothing for you to run yet:{% endif %}
 
 - the design, written down in detailed specifications, with a threat model
   that says what an attacker could do and what stops them;
@@ -25,7 +29,7 @@ The groundwork, with nothing for you to run yet:
 - the building blocks: the keys, encrypted connections, the list of files each
   device keeps, and safe file handling.
 
-Nothing syncs on a real disk or network yet.
+{% if config.extra.release.version %}Early test versions sync folders between Linux computers on one network.{% else %}Nothing syncs on a real disk or network yet.{% endif %}
 
 ## Now: syncing on one network
 

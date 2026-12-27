@@ -7,8 +7,9 @@ Your files and their names are private by default: a folder syncs only with
 devices that hold one of its keys, every connection is encrypted and there's
 no account and no server you didn't turn on. Nothing is turned on before you
 answer setup, and the program sends us no telemetry (reports about how you use
-it). There's
-nothing to download yet, so this page is about the design.
+it). {% if config.extra.release.version %}This page
+is about the design; early test versions don't do all of it yet.{% else %}There's
+nothing to download yet, so this page is about the design.{% endif %}
 
 {{ <illustration src="privacy-eyes.svg" alt="Four figures, each with an eye. A
 key, eye wide open: people with the read or write key see your files. A storage

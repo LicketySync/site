@@ -6,7 +6,7 @@ description = "LicketySync keeps your folders in sync across your devices and wi
 <section class="hero">
 <div class="hero-text">
 
-<p class="status">Still being built: there’s nothing to download yet</p>
+<p class="status">{% if config.extra.release.version %}Still being built: <a href="installing-on-linux/">try a test version on Linux</a>{% else %}Still being built: there’s nothing to download yet{% endif %}</p>
 
 # Your folders, in sync. <em>Lickety-split.</em>
 
@@ -120,9 +120,13 @@ already had.
 
 ## Still being built
 
-LicketySync is in development, and there's nothing to download yet. Syncing
+{% if config.extra.release.version %}LicketySync is in development. An early test version for
+[Linux](@/installing-on-linux.md) and the
+[Raspberry Pi](@/installing-on-a-raspberry-pi.md) syncs between computers on one
+network, for folders you have backed up;
+{% else %}LicketySync is in development, and there's nothing to download yet. Syncing
 between computers on one network, from the command line, is being built now;
-Windows and finding each other across the internet come next, then the apps for
+{% endif %}Windows and finding each other across the internet come next, then the apps for
 phones. [What's ready and what's next](@/whats-next.md) has the whole order.
 
 LicketySync is open source, under the Mozilla Public License 2.0. The code

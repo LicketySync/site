@@ -7,8 +7,9 @@ Before two devices can sync, they have to find each other and get a connection
 through. There are a few ways, from the plain (you're both on the same Wi-Fi)
 to the clever (hole punching), and each one shows a little to someone. Nothing
 is on until you've answered setup ([what it will
-suggest](#what-setup-will-suggest)). None of this ships yet: the local network
-is being built now, and public trackers and hole punching come next.
+suggest](#what-setup-will-suggest)). {% if config.extra.release.version %}Early test versions use the local network;
+public trackers and hole punching come next.{% else %}None of this ships yet: the local network
+is being built now, and public trackers and hole punching come next.{% endif %}
 
 ## Whatever the way
 

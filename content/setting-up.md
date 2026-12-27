@@ -5,7 +5,8 @@ description = "What setup will suggest, and for each choice what it gives you, w
 
 {{ <illustration src="setting-up-switches.svg" alt="A laptop showing three switches, two on and one off, and beside it a folder with the same three switches, all on: the folder starts from the device’s settings and changes one." width={360} height={200} /> }}
 
-There's nothing to set up yet: LicketySync is still being built. Here's what
+{% if config.extra.release.version %}LicketySync is still being built, and [test versions](@/installing-on-linux.md) ask
+only about what they can do. Here's what{% else %}There's nothing to set up yet: LicketySync is still being built. Here's what{% endif %}
 setup will suggest about how your devices find and reach each other, and what
 each setting means. Say yes to one question, and setup is done,
 lickety-split.

@@ -3,8 +3,9 @@ title = "Features"
 description = "What LicketySync will do, in plain words, and whether each part is being built now or comes later."
 +++
 
-Nothing on this page ships yet: LicketySync is still being built, and there's
-nothing to download. Here's what it will do. Each feature says whether it's
+{% if config.extra.release.version %}LicketySync is still being built: [an early test version](@/installing-on-linux.md)
+has some of this. Here's what it will do.{% else %}Nothing on this page ships yet: LicketySync is still being built, and there's
+nothing to download. Here's what it will do.{% endif %} Each feature says whether it's
 being built now, coming next, coming later or coming after 1.0; [What's ready
 and what's next](@/whats-next.md) has the order, without dates.
 

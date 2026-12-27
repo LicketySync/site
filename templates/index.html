@@ -10,7 +10,7 @@
 <h2 id="where-next">Where to next</h2>
 <p>The manual, in reading order. Start at the top, or jump to what you need.</p>
 <ol class="cards contents-list">
-{%- for item in config.extra.manual %}{% set p = get_page(path=item.path) %}
+{%- for item in config.extra.manual %}{% if item.released and not config.extra.release.version %}{% continue %}{% endif %}{% set p = get_page(path=item.path) %}
 <li class="card"><a class="card-link" href="{{ p.permalink }}">{{ p.title }}</a>{% if p.description %}<p>{{ p.description }}</p>{% endif %}</li>
 {%- endfor %}
 </ol>

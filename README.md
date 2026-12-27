@@ -24,4 +24,28 @@ JavaScript. MPL-2.0 for the site's code; CC BY 4.0 for its prose and its
 illustrations (the SVGs in `static/images/`). The logo and `favicon.svg` are
 not illustrations and stay under MPL-2.0, like the templates.
 
+## When a version is released
+
+The pages about installing on Linux and on a Raspberry Pi are drafts, which the
+site leaves out, and `[extra.release]` in `config.toml` has no version. Once core's
+release and its package repository are published:
+
+1. `./release.sh VERSION MINISIGN_KEY OPENPGP_FINGERPRINT` in a clean checkout,
+   with the keys as `sign_release.py fingerprints` in core prints them. It shows
+   those pages and changes what the others say about downloading. For a later
+   version, `./release.sh VERSION` is enough.
+2. Read what the site now says against what that version does, since the text was
+   written before it. `git diff` doesn't show it: go through
+   `grep -rn 'extra.release.version' content templates`, then
+   `grep -rniE 'yet|today|being built' content`, with `zola serve` beside it. For
+   version 1.0, also change every "test version".
+3. Run the commands of both pages again, with the published files.
+4. Push. Each push builds and checks the site this way too.
+
+The address that apt and dnf take updates from is `updates` in `config.toml`. It
+has to be the one built into core's packages
+(`packaging/linux/repository/`).
+
+## Building
+
 Build locally with Zola 0.23.6, the version the workflow pins: `zola serve`.

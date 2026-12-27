@@ -81,9 +81,10 @@ grows with the number of files, not with how often they change.
 
 ## Where it stands
 
-None of this ships yet: today LicketySync is a written design, a simulator
+{% if config.extra.release.version %}Early test versions sync folders between Linux computers on one network. Some
+of this page is still being built.{% else %}None of this ships yet: today LicketySync is a written design, a simulator
 that tests it on many simulated devices and the first building blocks, and
-syncing between computers on one network is being built.
+syncing between computers on one network is being built.{% endif %}
 [What's ready and what's next](@/whats-next.md) has the order things come in.
 
 {% <note> %}

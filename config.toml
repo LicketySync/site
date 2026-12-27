@@ -20,9 +20,11 @@ skip_anchor_prefixes = ["https://github.com/"]
 # previous and next links at the foot of each page, and the contents on
 # Home, which shows each page's `description`. `path` is the page's file
 # under content/ and `nav` its label in the menu. A new page is added here,
-# in its place.
+# in its place. One with `released` is there once a version is out (below).
 manual = [
   { path = "how-it-works.md", nav = "How it works" },
+  { path = "installing-on-linux.md", nav = "Install on Linux", released = true },
+  { path = "installing-on-a-raspberry-pi.md", nav = "Install on a Pi", released = true },
   { path = "setting-up.md", nav = "Setting up" },
   { path = "sharing.md", nav = "Sharing" },
   { path = "finding-each-other.md", nav = "Finding devices" },
@@ -37,3 +39,15 @@ manual = [
   { path = "faq.md", nav = "FAQ" },
   { path = "glossary.md", nav = "Glossary" },
 ]
+
+# What people can install. Nothing is out while `version` is empty: the pages
+# with `released` above are drafts, and the others say that there is nothing to
+# download. `./release.sh` fills this in (README.md, "When a version is
+# released"). `updates` is the address that is built into core's packages
+# (packaging/linux/repository/).
+[extra.release]
+version = ""
+files = "https://github.com/LicketySync/core/releases/download"
+updates = "packages.licketysync.com"
+minisign_key = ""
+openpgp_fingerprint = ""

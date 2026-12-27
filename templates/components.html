@@ -46,6 +46,14 @@
 </div></details>
 {%- endcomponent more %}
 
+{#- What every page about installing starts with. A version is a test version
+    before 1.0 and with a suffix, such as 1.1.0-rc.1. -#}
+{% component test_version(version) -%}
+{%- if version is starting_with(pat="0.") or version is containing(pat="-") -%}
+<div class="note note-soon" role="note"><p><strong>This is an early test version. Use it only for folders you have backed up.</strong> It’s version {{ version }}. <a href="https://github.com/LicketySync/core/releases/tag/v{{ version }}">Its notes</a> say what works and what’s still missing.</p></div>
+{%- endif -%}
+{%- endcomponent test_version %}
+
 {% component note() -%}
 <div class="note" role="note"><div>
 

@@ -81,5 +81,6 @@ computers and phones have come with their apps.
 ## Help that's on its way
 
 Each problem's page appears on this site together with the change that
-detects it, starting with the watch limit. Until then, nothing here is
-something you need to fix: there's nothing to download yet.
+detects it, starting with the watch limit. {% if config.extra.release.version %}Until then,
+`licketysync issues` says what is wrong and what to do.{% else %}Until then, nothing here is
+something you need to fix: there's nothing to download yet.{% endif %}

@@ -29,6 +29,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The pages about installing are drafts until a version is out. The second
+    # build has them, as release.sh leaves the site, so every check below reads
+    # them too; only the first is published.
+    strategy:
+      matrix:
+        released: [false, true]
     permissions:
       contents: read
       pages: read # configure-pages reads the Pages settings
@@ -38,6 +44,10 @@ jobs:
           persist-credentials: false
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Switch the pages about installing on
+        if: matrix.released
+        shell: bash
+        run: ./release.sh 0.1.0 "RW$(printf 'A%.0s' {1..54})" "$(printf 'AAAA %.0s' {1..9})AAAA"
       # Pinned so a new Zola release cannot change the build unseen.
       # Dependabot updates the action's SHA but not the Zola version;
       # bump that by hand.
@@ -193,7 +203,20 @@ jobs:
             echo '::error::the files above have a table outside a table_box'
           fi
           exit "$status"
+      # What the pages would still say after a release, although it is then
+      # false. A new sentence of this kind needs its words added here.
+      - name: Check that the site is ready for a release
+        if: matrix.released
+        shell: bash
+        run: |
+          test -f public/installing-on-linux/index.html
+          test -f public/installing-on-a-raspberry-pi/index.html
+          if grep -rilE 'nothing to (download|set up)|ships yet|syncs on a real disk|when there are some' public; then
+            echo '::error::the files above would say after a release that there is none'
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: ${{ !matrix.released }}
         with:
           path: public
   deploy:
