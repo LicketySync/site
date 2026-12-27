@@ -37,9 +37,10 @@ whom." width={560} height={200} /> }}
 
 A few things are private only up to a point:
 
-- Someone running a storage device who knows some of the folder's files, or got
-  files of their choosing into it, can in time test whether other files they
-  have are in it, from the sizes of their pieces.
+- If the person running a storage device has a copy of a file, they can often
+  tell from its size whether it's in the folder, and nearly always for a very big
+  file or a whole collection. They can be sure if they can get their copy into the
+  folder too, since the same file looks the same twice.
 - Each device keeps its own archive of replaced and deleted files, 30 days
   unless its person changes that. So a file you delete stays in the archives of
   the other devices that had it, at least 30 days after a mass deletion unless

@@ -300,9 +300,12 @@ In short:
 
 A storage device holds the sealed key. It can't read contents, names, the
 folder's layout, dates or exact sizes, but it sees the shape of the folder and
-of its activity. Someone running a storage device who knows some of the
-folder's files, or got files of their choosing into it, can in time test
-whether other files they have are in it.
+of its activity. Someone running a storage device who has a copy of a file can
+often tell whether it's in the folder from its size, its number of pieces and
+repeats inside it, and nearly always for a very big file or a whole collection.
+Identical pieces look identical, so whoever gets a file into the folder sees
+whether the same file, or one that shares whole pieces with it, was already
+there. Lightly edited versions of a file they know is there show too.
 
 {% <more summary="The full list"> %}
 
@@ -315,7 +318,9 @@ short of the cases below. It sees:
 - the fingerprints of the versions each record replaces, so where a file's
   history split into concurrent versions and joined again;
 - each record's piece IDs and padded sizes, so each version's size to within
-  about 3 %, which pieces are the same across files and versions, and from that
+  about 3 % (6 % below 64 KiB and 12 % below 256 bytes, and much closer for a
+  file of many pieces, where the blur averages out), which pieces are the same
+  across files and versions, and from that
   a copy or a rename;
 - that a record with no pieces is a deletion, a deleted folder, a directory or
   an empty file, without telling which;
@@ -341,9 +346,9 @@ attacks recover the keys of older ways to do this from the piece sizes of files
 an attacker knows or chose. The one used here, from Truong and others (CCS
 2025), encrypts a keyed hash of the last 64 bytes with AES-128 to decide each
 cut, which makes the cuts look random to anyone without the key, even then.
-What still shows: a known file's rough size and number of pieces, stretches of
-repeated content, and a lightly edited copy of a file the attacker knows, by its
-piece sizes (TM-14, `keys.md` §3.2).
+What still shows: a known file's size, as closely as above, and its number of
+pieces, stretches of repeated content, and a lightly edited copy of a file the
+attacker knows, by its piece sizes (TM-14, `keys.md` §3.2).
 
 {% </more> %}
 

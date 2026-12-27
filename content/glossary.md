@@ -245,9 +245,9 @@ change without one.
 A device that holds only a folder's sealed key, such as a home server or a
 friend's spare computer. It keeps and passes on an encrypted copy it can't
 open, but it sees how many files there are, roughly how big, when and from
-which device each changes, and the devices' names. Someone running it who
-knows some of the folder's files, or got files of their choosing into it, can
-in time test whether other files they have are in it.
+which device each changes, and the devices' names. If the person running it has
+a copy of a file, they can often tell from its size whether it's in the folder,
+and can be sure if they can get their copy into the folder too.
 
 ### Sync
 

@@ -88,9 +88,12 @@ encrypted copy. It can't read your files or their names, but it sees:
 - when they change, and from which device;
 - the names and addresses of the devices it meets.
 
-Someone running one who knows some of the folder's files, or got files of
-their choosing into it, can in time test whether other files they have are in
-it.
+So if the person running one has a copy of a file, they can often tell whether
+it's in the folder, from its size and from when it appeared, and nearly always
+for a very big file or a whole collection. They can be sure if they can get their
+copy into the folder too, say as an attachment that you save there: the same file
+looks the same twice. Lightly edited versions of a file they know is there show
+as well.
 
 {{ <lead_in text="How much it matters:" /> }} the pattern of your activity
 shows. {{ <lead_in text="What to do:" /> }} give a sealed key only to storage

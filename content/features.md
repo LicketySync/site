@@ -168,9 +168,9 @@ back what they kept in one go.
 
 A device with only the sealed key keeps and passes on an encrypted copy it
 can't open. It still sees the folder's shape: how many files, roughly how big,
-and when and from which device each changes. Someone running it who knows some
-of the folder's files, or got files of their choosing into it, can in time test
-whether other files they have are in it.
+and when and from which device each changes. If the person running it has a
+copy of a file, they can often tell from its size whether it's in the folder, and
+can be sure if they can get their copy into the folder too.
 
 <p class="status">Coming next</p>
 

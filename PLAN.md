@@ -100,8 +100,9 @@ A change to the site is published once it is reviewed.
   file's history split and joined again; how many files a deleted folder held;
   when each version arrives and from which device; which encrypted pieces each
   device holds; each device's reported status, free disk space included; and,
-  for someone who knows some of the folder's files, a test of whether other
-  files they have are in it. With any key ("To the peers of a device's
+  for someone who has a copy of a file, whether it is in the folder, often from
+  its size and for certain if they can get their copy into it. With any key
+  ("To the peers of a device's
   folders"): the names and IDs of the devices that share it, and, through them,
   their addresses; and the key itself, which they can pass on, for good. With
   public trackers on at both ends, their devices can find the addresses of the
@@ -149,9 +150,12 @@ A change to the site is published once it is reviewed.
   without phase numbers or dates.
 - **Privacy.** What stays private (file contents and names, from everyone
   without a read or write key), with this exception: someone holding only the
-  sealed key who knows some of the folder's files can, in time, test whether
-  other files they have are in it (threat-model.md §5, "To a sealed peer";
-  keys.md §3.2). What a peer-to-peer program cannot hide (that your device
+  sealed key who has a copy of a file can often tell from its size and number of
+  pieces whether it is in the folder, nearly always for a very big file or a whole
+  collection, and for certain if they can get their copy into the folder too,
+  since identical pieces are visible; light edits of a file they know is there
+  show as well (threat-model.md §5, "To a sealed peer"; keys.md
+  §3.2). What a peer-to-peer program cannot hide (that your device
   runs LicketySync, its address, who talks to whom and when). What each kind
   of party sees, in a short table. That deleted and replaced files stay in the
   archive of every device that can read the folder and had them, for as long
@@ -245,9 +249,6 @@ something goes wrong.
 - **The facts win.** Where the facts and the product line (at the top of this
   plan) pull apart, say the facts, plainly, and let the product line give way.
 - **Where the specifications differ, take the weaker promise and raise it.**
-  For example, keys.md §1.3 says a sealed key holder cannot test whether the
-  folder holds a known file; threat-model.md §5 says published attacks let
-  someone who knows some of the folder's files do it. Write the second.
 - **Privacy promises stay true for every party** in threat-model.md §5. Never
   "nobody will know what you're sharing" without the exceptions. For example:
   with public trackers on, anyone who has ever had or seen any of the folder's

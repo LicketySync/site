@@ -130,9 +130,9 @@ things show. Anyone watching the network sees which addresses talk, when and
 how much; with local network discovery on, people there can see that your
 device runs LicketySync; and, with the local network or public trackers on,
 anyone who has had or seen one of a folder's keys can tell where it's offered.
-Someone running a storage device who knows some of the folder's files, or got
-files of their choosing into it, can in time test whether other files they have
-are in it. See [Who sees what](@/privacy.md#who-sees-what).
+If the person running a storage device has a copy of a file, they can often tell
+from its size whether it's in the folder, and can be sure if they can get their
+copy into the folder too. See [Who sees what](@/privacy.md#who-sees-what).
 
 ## Devices and networks
 

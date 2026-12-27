@@ -70,9 +70,10 @@ device**, such as a home server.
 
 A storage device keeps an encrypted copy, but it isn't a backup against
 mistakes: changes and deletions reach it too. It can't open the folder, but
-it does see the folder's shape and the devices it syncs with. Someone running
-a storage device who knows some of the folder's files, or got files of their
-choosing into it, can in time test whether other files they have are in it.
+it does see the folder's shape and the devices it syncs with. If the
+person running it has a copy of a file, they can often tell from its size whether
+it's in the folder, and can be sure if they can get their copy into the folder
+too.
 
 {% <more summary="What a storage device sees"> %}
 
