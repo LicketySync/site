@@ -21,7 +21,8 @@ turning on public trackers and hole punching." width={560} height={300} /> }}
 - No account, no telemetry (reports about how it's used) and no server you
   didn't turn on; nothing is on before the person answers setup. The programs
   contact no fixed host that `spec/allowed-hosts.txt` doesn't list, and the
-  list is empty today (TM-31). They check for no updates (TM-29).
+  list holds only the local network's multicast address today (TM-31). They
+  check for no updates (TM-29).
 - Devices connect to each other directly. Every connection is encrypted and
   authenticated; there is no plaintext mode (TM-1).
 - Each folder has three shared keys, and holding one is the access. There is no
@@ -34,13 +35,12 @@ turning on public trackers and hole punching." width={560} height={300} /> }}
 ## What it contacts
 
 **Fixed hosts.** `spec/allowed-hosts.txt` lists every fixed hostname and
-address built into the programs, and it is empty today, because the code
-contacts nothing. A host is added only in the change that adds the feature
-which contacts it, and only for a feature that is off until the person turns it
-on. The list holds only addresses the code names: the multicast address
-224.0.0.251 joins it with the mDNS carrier's code, while broadcast addresses
-are worked out at run time and IPv6 ones (ff02::fb) are not checked, as TM-31
-notes. A check in the build and in CI
+address built into the programs. Today that is one address, 224.0.0.251, for
+finding devices on the local network by multicast DNS. A host is added only in
+the change that adds the feature which contacts it, and only for a feature that
+is off until the person turns it on. The list holds only addresses the code
+names: broadcast addresses are worked out at run time and IPv6 ones (ff02::fb)
+are not checked, as TM-31 notes. A check in the build and in CI
 fails on any hostname in the code's string literals that the list lacks. It
 catches accidents, not adversaries, and states its own limits; the reviewers of
 each change cover the rest (TM-31). Join links, which the programs read and
@@ -336,12 +336,14 @@ short of the cases below. It sees:
   size.
 
 Pieces are cut at places derived from the folder's key, which stops a storage
-device cutting a file it already has and matching the piece sizes. But
-published attacks recover such keys from the piece sizes of files an attacker
-knows or chose, after which known files can be confirmed in that folder for as
-long as it exists (TM-14, `keys.md` §3.2). Which keyed chunker the phase now
-under way adopts is still being researched; today's code cuts fixed-size
-pieces, whose sizes show only a file's size.
+device cutting a file it already has and matching the piece sizes. Published
+attacks recover the keys of older ways to do this from the piece sizes of files
+an attacker knows or chose. The one used here, from Truong and others (CCS
+2025), encrypts a keyed hash of the last 64 bytes with AES-128 to decide each
+cut, which makes the cuts look random to anyone without the key, even then.
+What still shows: a known file's rough size and number of pieces, stretches of
+repeated content, and a lightly edited copy of a file the attacker knows, by its
+piece sizes (TM-14, `keys.md` §3.2).
 
 {% </more> %}
 
@@ -501,9 +503,8 @@ The threat model states these as accepted, or as work still to do;
 The specifications, a simulator that runs the sync engine on many simulated
 devices, and the `keys`, `protocol`, `index`, `engine` and `net` crates exist,
 with an SQLite store for the index (in the `daemon` crate) and the one path resolver for the disk (in the `fs` crate);
-{% if config.extra.release.version %}early test versions sync on one local network, on Linux.{% else %}nothing syncs on a real disk or network yet, and no key is stored on disk.{% endif %}
+{% if config.extra.release.version %}early test versions sync on one local network, on Linux.{% else %}nothing syncs on a real disk or network yet.{% endif %}
 Deletions are already forgotten by the signed watermark, with no clock rule.
-Files are still cut into fixed-size pieces rather than at key-derived places.
 Today's engine holds at most 256 folders on a device and syncs at most 64 with
 any one device, and the space freed by dropped pieces can wait for the next
 round of syncing, an open question. The
