@@ -63,9 +63,11 @@ device has caught up, then add them to the list.
   device's settings for the folder, its archive and downloads still in
   progress. The list of files that LicketySync keeps lives elsewhere, in the
   app's own data folder.
-- **A shared folder inside another.** The outer one leaves it alone, and the
-  app will show it as synced separately, so the two can have different keys
-  and people.
+- **A shared folder inside another.** LicketySync won't let you add one, or a
+  folder around one: each file belongs to one shared folder, or the two would
+  chase each other's changes. Put them side by side instead, and each can have
+  its own people. If one ends up inside another anyway, the outer one leaves it
+  alone.
 - **A drive plugged in inside the folder.** LicketySync won't sync into it,
   and will say so.
 - **Shortcuts to other places (symbolic links).** At first they're skipped,
