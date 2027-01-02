@@ -190,7 +190,9 @@ and it will go like this:
    want from the [archive](@/conflicts-and-the-archive.md#the-archive-keeps-what-was-replaced).
    Nothing proves which changes were theirs.
 3. **Unlink** the folder on every device that stays. It stops syncing and
-   keeps the files, and the archive, as ordinary files.
+   keeps the files, and
+   [the archive next to them](@/conflicts-and-the-archive.md#if-you-unlink-the-folder),
+   as ordinary files.
 4. **Share again.** On one device, share that copy as a new folder, with
    brand-new keys.
 5. **Hand out the new key** yourself, the safe way. LicketySync won't send

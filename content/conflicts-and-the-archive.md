@@ -77,6 +77,21 @@ The archive limits what's lost, but it can't stop someone with the write key
 from deleting on purpose. [Risks](@/risks.md#someone-with-the-write-key-can-delete-everything)
 says more.
 
+### If you unlink the folder
+
+[Unlink](@/glossary.md#unlinking) a folder, and it stops syncing on that
+device. Its files stay where they are, and what was in its archive, deleted
+files included, moves to an ordinary folder next to it, such as “Photos (old
+versions)”. From then on that's yours to keep or delete: nothing clears it out
+after 30 days.
+
+- **Sharing the folder that both are in?** Move the old versions somewhere
+  else first, or they're shared too.
+- **Can't be moved?** A whole drive, for one, has nothing next to it. Then
+  they stay in the hidden `.licketysync` folder. The next folder you share or
+  join there takes them into its archive, and clears them out in time like the
+  rest.
+
 ### If you turn the archive off
 
 Set the days to 0 and that device keeps nothing more: what other devices

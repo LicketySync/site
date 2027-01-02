@@ -122,7 +122,8 @@ On each device:
   this device had not seen yet.
   Copies archived because their versions became unreadable stay past that,
   even with the archive off, until a version the device reads covers them.
-  Unlinking a folder keeps its files and its archive as ordinary files
+  Unlinking a folder keeps its files, and moves its archive to an ordinary
+  directory next to it; where it can't be moved, it stays in `.licketysync/`
   (`keys.md` §7.3).
 - **The index**, in the app's data directory, never inside the synced folder:
   an SQLite database of the latest versions of each file as signed records,

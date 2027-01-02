@@ -262,7 +262,8 @@ you install send none.
 ### Unlinking
 
 Taking a folder off a device while keeping its files, and its archive, as
-ordinary files. The device stops syncing that folder.
+ordinary files. The device stops syncing that folder. See
+[If you unlink the folder](@/conflicts-and-the-archive.md#if-you-unlink-the-folder).
 
 ### Version
 

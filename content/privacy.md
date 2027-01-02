@@ -45,7 +45,8 @@ A few things are private only up to a point:
   unless its person changes that. So a file you delete stays in the archives of
   the other devices that had it, at least 30 days after a mass deletion unless
   the archive is off, and storage devices keep its locked pieces as long. When
-  someone unlinks a folder, its files stay on their disk as ordinary files.
+  someone unlinks a folder, its files and the old versions in its archive stay
+  on their disk as ordinary files, until they delete them.
 - The people you share a read or write key with see which device made each
   change, and when, to the microsecond.
 
